@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load tz %}
+
+{% block title %}Камеры · Плодохранилище{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Камеры хранения</h1>
+    <p class="page-subtitle">Последние показания датчиков и сохранённые результаты анализа партий.</p>
+  </div>
+  <div class="page-actions">
+    {% if is_administrator %}
+      <a class="button button-secondary" href="{% url 'admin:storage_site_add' %}">Добавить объект хранения</a>
+      <a class="button" href="{% url 'admin:storage_chamber_add' %}">Добавить камеру</a>
+    {% else %}
+      <a class="button button-secondary" href="{% url 'storage:batch_list' %}">Открыть партии</a>
+    {% endif %}
+  </div>
+</header>
+
+<nav class="metrics-grid overview-filters" aria-label="Фильтр камер">
+  <a class="metric" href="?status=all#cameras"{% if status == 'all' %} aria-current="true"{% endif %}>
+    <span class="metric-label">Все камеры</span><strong class="metric-value">{{ counts.all }}</strong>
+  </a>
+  <a class="metric metric-warning" href="?status=warnings#cameras"{% if status == 'warnings' %} aria-current="true"{% endif %}>
+    <span class="metric-label">С предупреждениями</span><strong class="metric-value">{{ counts.warnings }}</strong>
+  </a>
+  <a class="metric" href="?status=pending#cameras"{% if status == 'pending' %} aria-current="true"{% endif %}>
+    <span class="metric-label">Ожидают расчёта</span><strong class="metric-value">{{ counts.pending }}</strong>
+  </a>
+  <a class="metric" href="?status=no_data#cameras"{% if status == 'no_data' %} aria-current="true"{% endif %}>
+    <span class="metric-label">Без показаний</span><strong class="metric-value">{{ counts.no_data }}</strong>
+  </a>
+</nav>
+
+<div class="overview-layout">
+  <section id="cameras" aria-labelledby="camera-heading">
+    <div class="section-heading">
+      <h2 id="camera-heading">
+        {% if status == 'warnings' %}Камеры с предупреждениями
+        {% elif status == 'pending' %}Камеры с партиями без расчёта
+        {% elif status == 'no_data' %}Камеры без показаний
+        {% else %}Список камер{% endif %}
+      </h2>
+      <span class="muted">{{ chambers|length }} из {{ counts.all }}</span>
+    </div>
+    <div class="camera-cards">
+      {% for chamber in chambers %}
+        <article class="surface camera-card">
+          <div class="camera-card-top">
+            <div>
+              <p class="metric-meta">{{ chamber.site.name }}</p>
+              <h3>
+                <a href="{% url 'storage:chamber_detail' chamber.pk %}{% if chamber.latest_batch %}?batch={{ chamber.latest_batch.pk }}{% endif %}">
+                  {{ chamber.name }}
+                </a>
+              </h3>
+            </div>
+            {% if chamber.warning_count %}
+              <span class="status-chip {% if chamber.has_critical %}status-chip--critical{% else %}status-chip--warning{% endif %}">Предупреждения · {{ chamber.warning_count }}</span>
+            {% elif chamber.has_analysis %}
+              <span class="status-chip">Без предупреждений</span>
+            {% elif chamber.latest_batch %}
+              <span class="status-chip status-chip--neutral">Ожидает расчёта</span>
+            {% else %}
+              <span class="status-chip status-chip--neutral">Партия не зарегистрирована</span>
+            {% endif %}
+          </div>
+          <dl class="camera-readings">
+            <div><dt>Воздух, °C</dt><dd>{{ chamber.latest_temperature|floatformat:1|default:"—" }}</dd></div>
+            <div><dt>Влажность, %</dt><dd>{{ chamber.latest_humidity|floatformat:1|default:"—" }}</dd></div>
+            <div>
+              <dt>Последнее измерение</dt>
+              <dd>
+                {% if chamber.latest_ts %}
+                  {% timezone chamber.site.timezone %}<time datetime="{{ chamber.latest_ts|date:'c' }}">{{ chamber.latest_ts|date:"d.m.Y H:i" }}</time>{% endtimezone %}
+                {% else %}—{% endif %}
+              </dd>
+            </div>
+          </dl>
+          <footer class="camera-card-footer">
+            <div>
+              {% if chamber.latest_batch %}
+                <a href="{% url 'storage:batch_detail' chamber.latest_batch.pk %}">Открыть партию</a>
+                <span class="muted">{{ chamber.latest_batch.name }}</span>
+              {% else %}
+                <a href="{% url 'storage:batch_create' chamber.pk %}">Зарегистрировать партию</a>
+              {% endif %}
+            </div>
+            {% if chamber.latest_quality %}<span class="status-chip status-chip--warning">Есть отметка качества</span>{% endif %}
+          </footer>
+        </article>
+      {% empty %}
+        <div class="surface empty-state">
+          {% if counts.all %}
+            <p>По этому фильтру камер нет.</p><a href="?status=all#cameras">Показать все камеры</a>
+          {% else %}
+            <p>Камеры пока не добавлены. Администратор может добавить объект хранения, камеру и датчик.</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="surface attention-panel" aria-labelledby="attention-heading">
+    <h2 id="attention-heading">Что проверить</h2>
+    <p class="muted">Приоритетные эпизоды из сохранённых расчётов.</p>
+    {% for preview in previews %}
+      {% with event=preview.event chamber=preview.chamber %}
+        <article class="attention-item">
+          <span class="status-chip {% if event.level == 'critical' %}status-chip--critical{% else %}status-chip--warning{% endif %}">
+            {% if event.level == 'critical' %}Срочная проверка{% else %}Требует внимания{% endif %}
+          </span>
+          <h3>{{ event.title }}</h3>
+          <p class="metric-meta">{{ chamber.name }} · {{ chamber.latest_batch.name }}{% if event.start %} · {% timezone chamber.site.timezone %}{{ event.start|date:"d.m.Y H:i" }}{% endtimezone %}{% endif %}</p>
+          {% if event.action %}<p>{{ event.action }}</p>{% endif %}
+          {% if event.graph_url %}<a href="{{ event.graph_url }}">График эпизода <span aria-hidden="true">→</span></a>{% endif %}
+        </article>
+      {% endwith %}
+    {% empty %}
+      <p class="empty-state">В сохранённых расчётах предупреждений пока нет.</p>
+      <a href="{% url 'storage:help' %}">Как загрузить измерения и запустить расчёт</a>
+    {% endfor %}
+  </aside>
+</div>
+{% endblock %}

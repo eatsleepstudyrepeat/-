@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация партии · Плодохранилище{% endblock %}
+{% block content %}
+<p><a href="{% url 'storage:chamber_detail' chamber.pk %}">← {{ chamber.name }}</a></p>
+<h1>Регистрация партии</h1>
+<p class="muted">Время закладки и выгрузки указывается в часовом поясе {{ chamber.site.timezone }}.</p>
+<p>Укажите общую массу партии. После сохранения её можно распределить по нескольким камерам в карточке партии.</p>
+<form method="post" class="form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Сохранить партию</button>
+</form>
+{% endblock %}

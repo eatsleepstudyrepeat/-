@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Размещение партии · Плодохранилище{% endblock %}
+{% block content %}
+<p><a href="{% url 'storage:batch_detail' batch.pk %}">← {{ batch.name }}</a></p>
+<header class="page-header">
+  <div>
+    <h1>Распределение по камерам</h1>
+    <p class="page-subtitle">{{ batch.name }} · {{ batch.mass_kg|floatformat:"-3g" }} кг</p>
+  </div>
+</header>
+<section class="surface" aria-labelledby="camera-mass-heading">
+  <div class="section-heading"><h2 id="camera-mass-heading">Масса партии в каждой камере</h2></div>
+  <p>Распределите всю массу партии. Поля для свободных камер оставьте пустыми.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Камера</th><th scope="col">Масса, кг</th></tr></thead>
+        <tbody>
+          {% for field in form %}
+          <tr>
+            <th scope="row">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {% if field.help_text %}<span class="muted">{{ field.help_text }}</span>{% endif %}
+            </th>
+            <td>{{ field }}{{ field.errors }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="submit">Сохранить распределение</button>
+      <a href="{% url 'storage:batch_detail' batch.pk %}">Вернуться к партии</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

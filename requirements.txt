@@ -1,0 +1,18 @@
+# Вычислительное ядро (пакет coldstore)
+numpy~=1.26.4
+pandas~=2.2.3
+scipy~=1.13.1
+scikit-learn~=1.5.2
+joblib>=1.4,<2
+PyYAML>=6.0,<7
+pymodbus>=3.11,<4
+pyserial>=3.5,<4
+
+# Веб-слой (каталог web/)
+Django>=5.2,<5.3
+psycopg[binary]>=3.2,<4
+reportlab>=4,<5
+
+# Тесты
+pytest>=8,<9
+pytest-django>=4.8,<5

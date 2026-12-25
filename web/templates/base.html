@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Плодохранилище{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'storage.css' %}">
+  {% block extra_styles %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'storage:chamber_list' %}">Плодохранилище</a>
+      {% if user.is_authenticated %}
+        <nav aria-label="Разделы">
+          {% with page_name=request.resolver_match.url_name %}
+            <a href="{% url 'storage:chamber_list' %}"{% if page_name == 'chamber_list' or page_name == 'chamber_detail' %} aria-current="{% if page_name == 'chamber_list' %}page{% else %}location{% endif %}"{% endif %}>Камеры</a>
+            <a href="{% url 'storage:batch_list' %}"{% if page_name == 'batch_list' or page_name == 'batch_detail' or page_name == 'batch_create' %} aria-current="{% if page_name == 'batch_list' %}page{% else %}location{% endif %}"{% endif %}>Партии</a>
+            <a href="{% url 'storage:help' %}"{% if page_name == 'help' %} aria-current="page"{% endif %}>Справка</a>
+          {% endwith %}
+          {% if is_administrator %}<a href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
+        </nav>
+        <form class="logout" method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Выйти</button>
+        </form>
+      {% endif %}
+    </div>
+  </header>
+  <main class="page" id="main-content" tabindex="-1">
+    {% if messages %}
+      {% for message in messages %}<p class="notice {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

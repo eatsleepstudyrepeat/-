@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load tz %}
+
+{% block title %}Партии яблок · Плодохранилище{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Партии яблок</h1>
+    <p class="page-subtitle">Учёт партий, контрольные взвешивания и результаты последнего расчёта.</p>
+  </div>
+  <div class="page-actions">
+    <a class="button" href="{% url 'storage:chamber_list' %}#cameras">Выбрать камеру для новой партии</a>
+  </div>
+</header>
+<nav class="metrics-grid overview-filters" aria-label="Фильтр партий">
+  <a class="metric" href="?status=all#batches"{% if status == 'all' %} aria-current="true"{% endif %}>
+    <span class="metric-label">Все партии</span><strong class="metric-value">{{ counts.all }}</strong>
+  </a>
+  <a class="metric" href="?status=open#batches"{% if status == 'open' %} aria-current="true"{% endif %}>
+    <span class="metric-label">На хранении</span><strong class="metric-value">{{ counts.open }}</strong>
+  </a>
+  <a class="metric" href="?status=closed#batches"{% if status == 'closed' %} aria-current="true"{% endif %}>
+    <span class="metric-label">Завершены</span><strong class="metric-value">{{ counts.closed }}</strong>
+  </a>
+  <a class="metric" href="?status=pending#batches"{% if status == 'pending' %} aria-current="true"{% endif %}>
+    <span class="metric-label">Ожидают расчёта</span><strong class="metric-value">{{ counts.pending }}</strong>
+  </a>
+</nav>
+<section class="surface batch-list-panel" id="batches" aria-labelledby="batch-list-title">
+  <div class="section-heading">
+    <h2 id="batch-list-title">
+      {% if status == 'open' %}Партии на хранении
+      {% elif status == 'closed' %}Завершённые партии
+      {% elif status == 'pending' %}Партии без расчёта
+      {% else %}Реестр партий{% endif %}
+    </h2>
+    <span class="muted">{{ batches|length }} из {{ counts.all }}</span>
+  </div>
+{% if batches %}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Партия и сорт</th><th scope="col">Камеры</th><th scope="col">Период хранения</th><th scope="col">Масса при закладке</th><th scope="col">Оценка убыли</th><th scope="col">Хранение</th></tr></thead>
+    <tbody>
+      {% for batch in batches %}
+        <tr>
+          <td><strong><a href="{% url 'storage:batch_detail' batch.pk %}">{{ batch.name }}</a></strong><br><span class="muted">{{ batch.variety_name }}</span></td>
+          <td>
+            {% for room in batch.rooms %}
+              <a href="{% url 'storage:chamber_detail' room.chamber_id %}?batch={{ batch.pk }}">{{ room.chamber.name }}</a>{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+            <br><span class="muted">{{ batch.chamber.site.name }}</span>
+          </td>
+          <td>
+            {% timezone batch.chamber.site.timezone %}{{ batch.loaded_at|date:"d.m.Y" }}{% if batch.closed_at %} — {{ batch.closed_at|date:"d.m.Y" }}{% endif %}{% endtimezone %}
+            {% if batch.closed_at %}<br><strong class="metric-meta">{{ batch.loaded_at|timesince:batch.closed_at }}</strong>{% endif %}
+          </td>
+          <td>{{ batch.mass_kg|floatformat:"-2g" }} кг</td>
+          <td>
+            {% if batch.saved_loss %}
+              <strong>{{ batch.saved_loss.loss_kg|floatformat:"1g" }} кг</strong><br><span class="muted">{{ batch.saved_loss.loss_pct|floatformat:2 }} %</span>
+            {% elif batch.saved_analysis_id %}
+              <span class="status-chip status-chip--neutral">Нет оценки</span>
+            {% else %}
+              <span class="status-chip status-chip--neutral">Ожидает расчёта</span>
+            {% endif %}
+          </td>
+          <td>{% if batch.closed_at %}<span class="status-chip status-chip--neutral">Завершена</span>{% else %}<span class="status-chip">На хранении</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <div class="empty-state">
+    {% if counts.all %}<p>По этому фильтру партий нет.</p><a href="?status=all#batches">Показать все партии</a>
+    {% else %}<p>Зарегистрированных партий пока нет. Откройте камеру и нажмите «Зарегистрировать партию».</p>{% endif %}
+  </div>
+{% endif %}
+</section>
+{% endblock %}

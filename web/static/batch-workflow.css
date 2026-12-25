@@ -1,0 +1,64 @@
+.workflow-crumb {
+  margin: 0 0 .85rem;
+  color: #526461;
+  font-size: .9rem;
+}
+
+.workflow-crumb span { margin-inline: .35rem; }
+
+.batch-metrics {
+  margin-block: 0 1rem;
+}
+
+.batch-metrics .metric-value {
+  overflow-wrap: anywhere;
+}
+
+.workflow-period { color: #526461; }
+.workflow-verdict { max-width: 85ch; }
+
+.workflow-split,
+.workflow-import-layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.workflow-import-layout {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  margin-top: 1rem;
+}
+
+.workflow-import-layout > .surface { margin-top: 0; }
+
+.workflow-entry p:first-child { margin-top: 0; }
+
+.workflow-entry input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+.workflow-entry select { width: 100%; }
+
+.workflow-entry input[type="file"] { padding: .55rem; }
+.workflow-entry .helptext { display: block; margin-top: .25rem; }
+
+.workflow-example {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: #f0f7f5;
+  color: #173c36;
+  margin-block: .85rem;
+  padding: .7rem;
+  font-size: .82rem;
+}
+
+#analysis, #events, #weighings, #import-report, #rooms { scroll-margin-block-start: 1.25rem; }
+
+.allocation-table { min-width: 32rem; }
+.allocation-links a { display: block; }
+.allocation-links a + a { margin-top: .35rem; }
+.allocation-table details { margin-top: .45rem; }
+
+@media (max-width: 760px) {
+  .workflow-split,
+  .workflow-import-layout { grid-template-columns: minmax(0, 1fr); }
+}

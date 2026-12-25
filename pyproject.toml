@@ -1,0 +1,14 @@
+[project]
+name = "coldstore"
+version = "0.1.0"
+description = "Интеллектуальная система контроля режима хранения плодовой продукции с оценкой потерь массы"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+markers = [
+    "slow: долгие тесты (обучение классификатора, полный сезон)",
+    "realdata: тесты на открытых датасетах (пропускаются, если папки datasets нет)",
+]

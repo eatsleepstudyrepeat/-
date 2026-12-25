@@ -1,0 +1,2548 @@
+{
+  "labels": [
+    {
+      "test": "t3",
+      "from": "2025-03-07T11:00:00+00:00",
+      "to": "2025-03-08T09:00:00+00:00",
+      "days": 0.92,
+      "per_day": 1.0,
+      "expected": 0.9,
+      "found": 2
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-08T09:00:00+00:00",
+      "to": "2025-03-10T09:00:00+00:00",
+      "days": 2.0,
+      "per_day": 1.0,
+      "expected": 2.0,
+      "found": 2
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-10T09:00:00+00:00",
+      "to": "2025-03-10T15:10:00+00:00",
+      "days": 0.26,
+      "per_day": 0.0,
+      "expected": 0.0,
+      "found": 0
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-10T15:10:00+00:00",
+      "to": "2025-03-10T17:10:00+00:00",
+      "days": 0.08,
+      "per_day": 0.0,
+      "expected": 0.0,
+      "found": 0
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-10T17:10:00+00:00",
+      "to": "2025-03-11T09:00:00+00:00",
+      "days": 0.66,
+      "per_day": 0.0,
+      "expected": 0.0,
+      "found": 0
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-11T09:00:00+00:00",
+      "to": "2025-03-11T17:00:00+00:00",
+      "days": 0.33,
+      "per_day": 1.0,
+      "expected": 0.3,
+      "found": 1
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-11T17:00:00+00:00",
+      "to": "2025-03-11T21:00:00+00:00",
+      "days": 0.17,
+      "per_day": 2.0,
+      "expected": 0.3,
+      "found": 1
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-11T21:00:00+00:00",
+      "to": "2025-03-12T06:40:00+00:00",
+      "days": 0.4,
+      "per_day": 2.0,
+      "expected": 0.8,
+      "found": 1
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-12T06:40:00+00:00",
+      "to": "2025-03-12T10:00:00+00:00",
+      "days": 0.14,
+      "per_day": 2.0,
+      "expected": 0.3,
+      "found": 0
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-12T10:00:00+00:00",
+      "to": "2025-03-12T13:00:00+00:00",
+      "days": 0.12,
+      "per_day": 2.0,
+      "expected": 0.2,
+      "found": 0
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-12T13:00:00+00:00",
+      "to": "2025-03-12T20:00:00+00:00",
+      "days": 0.29,
+      "per_day": 2.0,
+      "expected": 0.6,
+      "found": 1
+    },
+    {
+      "test": "t3",
+      "from": "2025-03-12T20:00:00+00:00",
+      "to": "2025-03-13T09:18:31.528000115+00:00",
+      "days": 0.55,
+      "per_day": 3.0,
+      "expected": 1.7,
+      "found": 2
+    },
+    {
+      "test": "t4",
+      "from": "2025-03-13T11:00:00+00:00",
+      "to": "2025-03-13T14:00:00+00:00",
+      "days": 0.12,
+      "per_day": 2.0,
+      "expected": 0.2,
+      "found": 1
+    },
+    {
+      "test": "t4",
+      "from": "2025-03-13T14:00:00+00:00",
+      "to": "2025-03-15T13:00:00+00:00",
+      "days": 1.96,
+      "per_day": 2.0,
+      "expected": 3.9,
+      "found": 4
+    },
+    {
+      "test": "t4",
+      "from": "2025-03-15T13:00:00+00:00",
+      "to": "2025-03-15T19:00:00+00:00",
+      "days": 0.25,
+      "per_day": 2.0,
+      "expected": 0.5,
+      "found": 0
+    },
+    {
+      "test": "t4",
+      "from": "2025-03-15T19:00:00+00:00",
+      "to": "2025-03-16T11:50:00+00:00",
+      "days": 0.7,
+      "per_day": 2.0,
+      "expected": 1.4,
+      "found": 1
+    },
+    {
+      "test": "t4",
+      "from": "2025-03-16T11:50:00+00:00",
+      "to": "2025-03-17T09:00:00+00:00",
+      "days": 0.88,
+      "per_day": 2.0,
+      "expected": 1.8,
+      "found": 2
+    },
+    {
+      "test": "t4",
+      "from": "2025-03-17T09:00:00+00:00",
+      "to": "2025-03-17T09:47:06.969000101+00:00",
+      "days": 0.03,
+      "per_day": 2.0,
+      "expected": 0.1,
+      "found": 0
+    },
+    {
+      "test": "t5",
+      "from": "2025-03-17T11:30:00+00:00",
+      "to": "2025-03-18T17:00:00+00:00",
+      "days": 1.23,
+      "per_day": 2.0,
+      "expected": 2.5,
+      "found": 3
+    },
+    {
+      "test": "t5",
+      "from": "2025-03-18T17:00:00+00:00",
+      "to": "2025-03-19T16:30:00+00:00",
+      "days": 0.98,
+      "per_day": 2.0,
+      "expected": 2.0,
+      "found": 2
+    },
+    {
+      "test": "t5",
+      "from": "2025-03-19T16:30:00+00:00",
+      "to": "2025-03-25T16:00:00+00:00",
+      "days": 5.98,
+      "per_day": 1.0,
+      "expected": 6.0,
+      "found": 6
+    },
+    {
+      "test": "t5",
+      "from": "2025-03-25T16:00:00+00:00",
+      "to": "2025-03-31T16:30:00+00:00",
+      "days": 6.02,
+      "per_day": 1.0,
+      "expected": 6.0,
+      "found": 6
+    },
+    {
+      "test": "t5",
+      "from": "2025-03-31T16:30:00+00:00",
+      "to": "2025-04-01T05:00:00+00:00",
+      "days": 0.52,
+      "per_day": 0.0,
+      "expected": 0.0,
+      "found": 0
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-01T05:00:00+00:00",
+      "to": "2025-04-01T07:00:00+00:00",
+      "days": 0.08,
+      "per_day": 0.0,
+      "expected": 0.0,
+      "found": 0
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-01T07:00:00+00:00",
+      "to": "2025-04-02T09:30:00+00:00",
+      "days": 1.1,
+      "per_day": 1.0,
+      "expected": 1.1,
+      "found": 1
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-02T09:30:00+00:00",
+      "to": "2025-04-03T14:00:00+00:00",
+      "days": 1.19,
+      "per_day": 1.0,
+      "expected": 1.2,
+      "found": 1
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-03T14:00:00+00:00",
+      "to": "2025-04-04T10:40:00+00:00",
+      "days": 0.86,
+      "per_day": 1.0,
+      "expected": 0.9,
+      "found": 1
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-04T10:40:00+00:00",
+      "to": "2025-04-07T19:00:00+00:00",
+      "days": 3.35,
+      "per_day": 1.0,
+      "expected": 3.3,
+      "found": 3
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-07T19:00:00+00:00",
+      "to": "2025-04-08T05:45:00+00:00",
+      "days": 0.45,
+      "per_day": 0.0,
+      "expected": 0.0,
+      "found": 0
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-08T05:45:00+00:00",
+      "to": "2025-04-08T12:15:00+00:00",
+      "days": 0.27,
+      "per_day": 0.0,
+      "expected": 0.0,
+      "found": 0
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-08T12:15:00+00:00",
+      "to": "2025-04-15T08:30:00+00:00",
+      "days": 6.84,
+      "per_day": 1.0,
+      "expected": 6.8,
+      "found": 7
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-15T08:30:00+00:00",
+      "to": "2025-04-23T11:00:00+00:00",
+      "days": 8.1,
+      "per_day": 1.0,
+      "expected": 8.1,
+      "found": 7
+    },
+    {
+      "test": "t5",
+      "from": "2025-04-23T11:00:00+00:00",
+      "to": "2025-04-23T15:23:12.213000059+00:00",
+      "days": 0.18,
+      "per_day": 1.0,
+      "expected": 0.2,
+      "found": 0
+    }
+  ],
+  "container_share": 0.3,
+  "variants": [
+    {
+      "title": "только имитатор",
+      "weight": 0.0,
+      "containers_other": false,
+      "model": "rf",
+      "summary": {
+        "defrost_recall": 0.957,
+        "defrost_precision": 0.673,
+        "failure_recall": 0.852,
+        "failure_false": 74,
+        "failure_false_per_sensor_month": 1.93,
+        "door_recall": 0.333,
+        "other_correct": 0.25,
+        "false_failures_flagged": 0.946,
+        "true_failures_flagged": 0.087
+      },
+      "per_test": {
+        "t2": {
+          "defrost_recall": 1.0,
+          "defrost_precision": 0.56,
+          "failure_recall": 1.0,
+          "failure_false": 25,
+          "failure_false_per_sensor_month": 1.3,
+          "door_recall": 0.0,
+          "other_correct": 0.273,
+          "false_failures_flagged": 0.88,
+          "true_failures_flagged": 0.0
+        },
+        "t3": {
+          "defrost_recall": 1.0,
+          "defrost_precision": 0.455,
+          "failure_recall": null,
+          "failure_false": 23,
+          "failure_false_per_sensor_month": 7.92,
+          "door_recall": 0.0,
+          "other_correct": 0.0,
+          "false_failures_flagged": 0.957,
+          "true_failures_flagged": null
+        },
+        "t4": {
+          "defrost_recall": 0.625,
+          "defrost_precision": 0.833,
+          "failure_recall": null,
+          "failure_false": 12,
+          "failure_false_per_sensor_month": 7.62,
+          "door_recall": 1.0,
+          "other_correct": 0.333,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": null
+        },
+        "t5": {
+          "defrost_recall": 1.0,
+          "defrost_precision": 0.822,
+          "failure_recall": 0.833,
+          "failure_false": 14,
+          "failure_false_per_sensor_month": 0.96,
+          "door_recall": null,
+          "other_correct": null,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": 0.1
+        }
+      },
+      "counts": {
+        "defrost": {
+          "events": 70,
+          "found": 67,
+          "claimed": 98,
+          "correct": 66
+        },
+        "cooling_failure": {
+          "events": 27,
+          "found": 23,
+          "claimed": 97,
+          "correct": 23
+        },
+        "door": {
+          "events": 6,
+          "found": 2
+        },
+        "other": {
+          "segments": 20,
+          "as_other": 5
+        },
+        "review": {
+          "true_failures": 23,
+          "true_flagged": 2,
+          "false_failures": 74,
+          "false_flagged": 70
+        },
+        "false_failures": [
+          {
+            "series": "t2.LoraB",
+            "start": "2024-10-09T08:44:11.414999962+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraC",
+            "start": "2024-09-27T10:34:36+00:00",
+            "hours": 11.2,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraC",
+            "start": "2025-03-04T08:42:04+00:00",
+            "hours": 13.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-09-27T10:34:30+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-10-21T11:31:43+00:00",
+            "hours": 22.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-30T20:45:54+00:00",
+            "hours": 5.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-01T02:11:22+00:00",
+            "hours": 9.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-01T22:42:28+00:00",
+            "hours": 15.7,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-08T13:46:46+00:00",
+            "hours": 11.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraE",
+            "start": "2024-10-01T15:18:21.256999969+00:00",
+            "hours": 9.1,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraF",
+            "start": "2024-10-09T08:45:15.348999977+00:00",
+            "hours": 7.2,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraG",
+            "start": "2024-10-10T12:36:26.582000017+00:00",
+            "hours": 4.4,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t2.LoraG",
+            "start": "2024-10-17T13:30:58.628999949+00:00",
+            "hours": 5.9,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraH",
+            "start": "2024-10-09T08:45:02.447999954+00:00",
+            "hours": 7.5,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraI",
+            "start": "2024-10-10T11:13:09.298000097+00:00",
+            "hours": 8.2,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraJ",
+            "start": "2024-10-10T11:12:58.332000017+00:00",
+            "hours": 8.9,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-10-10T11:12:28+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-08T10:53:51+00:00",
+            "hours": 17.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-14T16:33:01+00:00",
+            "hours": 19.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-01T04:26:01+00:00",
+            "hours": 6.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-02T03:55:41+00:00",
+            "hours": 17.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-10T23:15:46+00:00",
+            "hours": 10.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-16T03:53:21+00:00",
+            "hours": 4.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-25T07:09:10+00:00",
+            "hours": 9.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-03-04T08:09:00+00:00",
+            "hours": 13.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraA",
+            "start": "2025-03-13T05:38:10.812999964+00:00",
+            "hours": 3.7,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraB",
+            "start": "2025-03-12T17:45:29.417999983+00:00",
+            "hours": 15.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraC",
+            "start": "2025-03-07T17:28:51.752000093+00:00",
+            "hours": 5.0,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraC",
+            "start": "2025-03-12T13:14:16.805999994+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraD",
+            "start": "2025-03-13T06:14:37.236000061+00:00",
+            "hours": 3.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraF",
+            "start": "2025-03-07T11:00:07.131000042+00:00",
+            "hours": 4.0,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-08T04:22:28.117000103+00:00",
+            "hours": 3.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-12T06:09:57.900000095+00:00",
+            "hours": 27.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-11T15:37:07.002000093+00:00",
+            "hours": 6.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-12T13:40:44.743000031+00:00",
+            "hours": 19.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-11T02:52:00.871000051+00:00",
+            "hours": 3.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-12T15:42:05.585999966+00:00",
+            "hours": 17.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-09T06:54:58.970000029+00:00",
+            "hours": 7.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-11T06:31:23.697000027+00:00",
+            "hours": 13.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-12T22:00:14.203999996+00:00",
+            "hours": 11.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraK",
+            "start": "2025-03-07T21:48:05.104000092+00:00",
+            "hours": 5.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraK",
+            "start": "2025-03-12T14:24:45.825999975+00:00",
+            "hours": 18.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraL",
+            "start": "2025-03-12T13:10:13.447000027+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraM",
+            "start": "2025-03-12T07:40:43.838999987+00:00",
+            "hours": 25.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-10T21:28:46.160000086+00:00",
+            "hours": 8.8,
+            "trigger": "stall"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T04:51:32.576999903+00:00",
+            "hours": 8.3,
+            "trigger": "stall"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T13:49:18.628000021+00:00",
+            "hours": 7.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T22:01:04.220999956+00:00",
+            "hours": 5.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraA",
+            "start": "2025-03-13T11:08:39.276999950+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraA",
+            "start": "2025-03-14T07:09:07.125000+00:00",
+            "hours": 6.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraA",
+            "start": "2025-03-15T19:26:05.055999994+00:00",
+            "hours": 3.0,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraB",
+            "start": "2025-03-15T14:02:26.665999889+00:00",
+            "hours": 43.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraE",
+            "start": "2025-03-13T12:01:50.653000116+00:00",
+            "hours": 6.7,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraG",
+            "start": "2025-03-13T11:07:26.720999956+00:00",
+            "hours": 6.4,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraH",
+            "start": "2025-03-15T16:26:59.500000+00:00",
+            "hours": 41.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraI",
+            "start": "2025-03-15T13:12:03.131000042+00:00",
+            "hours": 44.6,
+            "trigger": "stall"
+          },
+          {
+            "series": "t4.LoraM",
+            "start": "2025-03-13T11:07:50.832000017+00:00",
+            "hours": 6.4,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraR",
+            "start": "2025-03-15T22:26:28.026000023+00:00",
+            "hours": 13.5,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraS",
+            "start": "2025-03-15T15:25:09.016000032+00:00",
+            "hours": 33.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraS",
+            "start": "2025-03-17T01:28:21.803999901+00:00",
+            "hours": 6.1,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraB",
+            "start": "2025-03-20T04:34:43.657000065+00:00",
+            "hours": 6.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraE",
+            "start": "2025-03-20T00:04:39.960000038+00:00",
+            "hours": 6.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraG",
+            "start": "2025-03-25T17:25:25.913000107+00:00",
+            "hours": 2.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraG",
+            "start": "2025-03-25T21:03:48.520999907+00:00",
+            "hours": 9.7,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraG",
+            "start": "2025-03-26T10:06:04.112999916+00:00",
+            "hours": 6.0,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraH",
+            "start": "2025-04-16T01:57:18.506000042+00:00",
+            "hours": 3.0,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraH",
+            "start": "2025-04-16T06:47:45.515000105+00:00",
+            "hours": 7.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraH",
+            "start": "2025-04-17T05:43:05.173000097+00:00",
+            "hours": 10.0,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraH",
+            "start": "2025-04-18T12:00:41.779999971+00:00",
+            "hours": 2.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraI",
+            "start": "2025-04-04T10:13:34.036999941+00:00",
+            "hours": 10.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraL",
+            "start": "2025-03-26T00:11:39.421000004+00:00",
+            "hours": 9.0,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraL",
+            "start": "2025-04-04T08:45:00.049999952+00:00",
+            "hours": 9.9,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraL",
+            "start": "2025-04-04T23:49:54.260999918+00:00",
+            "hours": 17.9,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraL",
+            "start": "2025-04-05T20:51:59+00:00",
+            "hours": 7.0,
+            "trigger": "tf_high"
+          }
+        ]
+      }
+    },
+    {
+      "title": "только имитатор",
+      "weight": 0.0,
+      "containers_other": false,
+      "model": "hgb",
+      "summary": {
+        "defrost_recall": 0.943,
+        "defrost_precision": 0.739,
+        "failure_recall": 0.889,
+        "failure_false": 59,
+        "failure_false_per_sensor_month": 1.54,
+        "door_recall": 0.167,
+        "other_correct": 0.3,
+        "false_failures_flagged": 0.61,
+        "true_failures_flagged": 0.042
+      },
+      "per_test": {
+        "t2": {
+          "defrost_recall": 1.0,
+          "defrost_precision": 0.609,
+          "failure_recall": 1.0,
+          "failure_false": 26,
+          "failure_false_per_sensor_month": 1.35,
+          "door_recall": 0.0,
+          "other_correct": 0.273,
+          "false_failures_flagged": 0.308,
+          "true_failures_flagged": 0.0
+        },
+        "t3": {
+          "defrost_recall": 1.0,
+          "defrost_precision": 0.5,
+          "failure_recall": null,
+          "failure_false": 22,
+          "failure_false_per_sensor_month": 7.58,
+          "door_recall": 0.0,
+          "other_correct": 0.0,
+          "false_failures_flagged": 0.773,
+          "true_failures_flagged": null
+        },
+        "t4": {
+          "defrost_recall": 0.625,
+          "defrost_precision": 1.0,
+          "failure_recall": null,
+          "failure_false": 6,
+          "failure_false_per_sensor_month": 3.81,
+          "door_recall": 0.5,
+          "other_correct": 0.5,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": null
+        },
+        "t5": {
+          "defrost_recall": 0.973,
+          "defrost_precision": 0.9,
+          "failure_recall": 0.875,
+          "failure_false": 5,
+          "failure_false_per_sensor_month": 0.34,
+          "door_recall": null,
+          "other_correct": null,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": 0.048
+        }
+      },
+      "counts": {
+        "defrost": {
+          "events": 70,
+          "found": 66,
+          "claimed": 88,
+          "correct": 65
+        },
+        "cooling_failure": {
+          "events": 27,
+          "found": 24,
+          "claimed": 83,
+          "correct": 24
+        },
+        "door": {
+          "events": 6,
+          "found": 1
+        },
+        "other": {
+          "segments": 20,
+          "as_other": 6
+        },
+        "review": {
+          "true_failures": 24,
+          "true_flagged": 1,
+          "false_failures": 59,
+          "false_flagged": 36
+        },
+        "false_failures": [
+          {
+            "series": "t2.LoraD",
+            "start": "2024-09-27T10:34:30+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-10-21T11:31:43+00:00",
+            "hours": 22.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-19T08:22:07+00:00",
+            "hours": 3.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-19T11:55:44+00:00",
+            "hours": 4.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-19T16:00:03+00:00",
+            "hours": 4.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-30T16:36:30+00:00",
+            "hours": 3.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-30T20:45:54+00:00",
+            "hours": 5.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-01T02:11:22+00:00",
+            "hours": 9.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-01T22:42:28+00:00",
+            "hours": 15.7,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-08T13:46:46+00:00",
+            "hours": 11.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2025-01-25T08:45:27+00:00",
+            "hours": 4.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraG",
+            "start": "2024-10-09T08:44:08.325999975+00:00",
+            "hours": 7.5,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraG",
+            "start": "2024-10-10T12:36:26.582000017+00:00",
+            "hours": 4.4,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t2.LoraG",
+            "start": "2024-10-17T13:30:58.628999949+00:00",
+            "hours": 5.9,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraJ",
+            "start": "2024-10-10T11:12:58.332000017+00:00",
+            "hours": 8.9,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-10-10T11:12:28+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-08T10:53:51+00:00",
+            "hours": 17.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-14T16:33:01+00:00",
+            "hours": 19.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-27T12:58:31+00:00",
+            "hours": 3.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-01T04:26:01+00:00",
+            "hours": 6.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-02T03:55:41+00:00",
+            "hours": 17.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-10T23:15:46+00:00",
+            "hours": 10.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-16T03:53:21+00:00",
+            "hours": 4.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-25T07:09:10+00:00",
+            "hours": 9.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-03-04T08:09:00+00:00",
+            "hours": 13.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraS",
+            "start": "2024-10-11T05:43:32.203999996+00:00",
+            "hours": 7.7,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraA",
+            "start": "2025-03-13T05:38:10.812999964+00:00",
+            "hours": 3.7,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraB",
+            "start": "2025-03-12T17:45:29.417999983+00:00",
+            "hours": 15.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraC",
+            "start": "2025-03-12T13:14:16.805999994+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraD",
+            "start": "2025-03-13T06:14:37.236000061+00:00",
+            "hours": 3.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraF",
+            "start": "2025-03-07T11:00:07.131000042+00:00",
+            "hours": 4.0,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-08T04:22:28.117000103+00:00",
+            "hours": 3.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-12T06:09:57.900000095+00:00",
+            "hours": 27.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-12T10:55:07.625999928+00:00",
+            "hours": 2.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-12T13:40:44.743000031+00:00",
+            "hours": 19.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-11T02:52:00.871000051+00:00",
+            "hours": 3.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-12T15:42:05.585999966+00:00",
+            "hours": 17.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-11T06:31:23.697000027+00:00",
+            "hours": 13.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-12T22:00:14.203999996+00:00",
+            "hours": 11.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraK",
+            "start": "2025-03-07T21:48:05.104000092+00:00",
+            "hours": 5.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraK",
+            "start": "2025-03-08T23:33:10.301000118+00:00",
+            "hours": 5.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraK",
+            "start": "2025-03-12T14:24:45.825999975+00:00",
+            "hours": 18.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraL",
+            "start": "2025-03-12T10:54:49.062999964+00:00",
+            "hours": 2.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraL",
+            "start": "2025-03-12T13:10:13.447000027+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraM",
+            "start": "2025-03-12T07:40:43.838999987+00:00",
+            "hours": 25.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T04:51:32.576999903+00:00",
+            "hours": 8.3,
+            "trigger": "stall"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T13:49:18.628000021+00:00",
+            "hours": 7.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T22:01:04.220999956+00:00",
+            "hours": 5.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraB",
+            "start": "2025-03-15T14:02:26.665999889+00:00",
+            "hours": 43.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraH",
+            "start": "2025-03-15T16:26:59.500000+00:00",
+            "hours": 41.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraI",
+            "start": "2025-03-15T13:12:03.131000042+00:00",
+            "hours": 44.6,
+            "trigger": "stall"
+          },
+          {
+            "series": "t4.LoraL",
+            "start": "2025-03-14T06:00:32.048000097+00:00",
+            "hours": 75.8,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t4.LoraR",
+            "start": "2025-03-15T22:26:28.026000023+00:00",
+            "hours": 13.5,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraS",
+            "start": "2025-03-15T15:25:09.016000032+00:00",
+            "hours": 33.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraE",
+            "start": "2025-03-20T00:04:39.960000038+00:00",
+            "hours": 6.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraE",
+            "start": "2025-04-08T21:31:53.599999905+00:00",
+            "hours": 2.7,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraG",
+            "start": "2025-03-25T17:25:25.913000107+00:00",
+            "hours": 2.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraG",
+            "start": "2025-03-25T21:03:48.520999907+00:00",
+            "hours": 9.7,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraG",
+            "start": "2025-03-26T10:06:04.112999916+00:00",
+            "hours": 6.0,
+            "trigger": "t_high"
+          }
+        ]
+      }
+    },
+    {
+      "title": "имитатор + реальные (вес 10)",
+      "weight": 10.0,
+      "containers_other": false,
+      "model": "rf",
+      "summary": {
+        "defrost_recall": 0.914,
+        "defrost_precision": 0.663,
+        "failure_recall": 0.852,
+        "failure_false": 61,
+        "failure_false_per_sensor_month": 1.59,
+        "door_recall": 0.333,
+        "other_correct": 0.35,
+        "false_failures_flagged": 0.852,
+        "true_failures_flagged": 0.13
+      },
+      "per_test": {
+        "t2": {
+          "defrost_recall": 1.0,
+          "defrost_precision": 0.56,
+          "failure_recall": 1.0,
+          "failure_false": 26,
+          "failure_false_per_sensor_month": 1.35,
+          "door_recall": 0.0,
+          "other_correct": 0.273,
+          "false_failures_flagged": 0.692,
+          "true_failures_flagged": 0.0
+        },
+        "t3": {
+          "defrost_recall": 0.8,
+          "defrost_precision": 0.381,
+          "failure_recall": null,
+          "failure_false": 19,
+          "failure_false_per_sensor_month": 6.55,
+          "door_recall": 0.0,
+          "other_correct": 0.333,
+          "false_failures_flagged": 0.947,
+          "true_failures_flagged": null
+        },
+        "t4": {
+          "defrost_recall": 0.625,
+          "defrost_precision": 0.833,
+          "failure_recall": null,
+          "failure_false": 10,
+          "failure_false_per_sensor_month": 6.35,
+          "door_recall": 1.0,
+          "other_correct": 0.5,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": null
+        },
+        "t5": {
+          "defrost_recall": 0.973,
+          "defrost_precision": 0.837,
+          "failure_recall": 0.833,
+          "failure_false": 6,
+          "failure_false_per_sensor_month": 0.41,
+          "door_recall": null,
+          "other_correct": null,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": 0.15
+        }
+      },
+      "counts": {
+        "defrost": {
+          "events": 70,
+          "found": 64,
+          "claimed": 95,
+          "correct": 63
+        },
+        "cooling_failure": {
+          "events": 27,
+          "found": 23,
+          "claimed": 84,
+          "correct": 23
+        },
+        "door": {
+          "events": 6,
+          "found": 2
+        },
+        "other": {
+          "segments": 20,
+          "as_other": 7
+        },
+        "review": {
+          "true_failures": 23,
+          "true_flagged": 3,
+          "false_failures": 61,
+          "false_flagged": 52
+        },
+        "false_failures": [
+          {
+            "series": "t2.LoraB",
+            "start": "2024-10-09T08:44:11.414999962+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraC",
+            "start": "2024-09-27T10:34:36+00:00",
+            "hours": 11.2,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraC",
+            "start": "2025-03-04T08:42:04+00:00",
+            "hours": 13.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-09-27T10:34:30+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-10-21T11:31:43+00:00",
+            "hours": 22.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-30T20:45:54+00:00",
+            "hours": 5.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-01T02:11:22+00:00",
+            "hours": 9.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-01T22:42:28+00:00",
+            "hours": 15.7,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-08T13:46:46+00:00",
+            "hours": 11.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2025-01-25T08:45:27+00:00",
+            "hours": 4.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraF",
+            "start": "2024-10-09T08:45:15.348999977+00:00",
+            "hours": 7.2,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraG",
+            "start": "2024-10-10T12:36:26.582000017+00:00",
+            "hours": 4.4,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t2.LoraG",
+            "start": "2024-10-17T13:30:58.628999949+00:00",
+            "hours": 5.9,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraH",
+            "start": "2024-10-09T08:45:02.447999954+00:00",
+            "hours": 7.5,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraI",
+            "start": "2024-10-10T11:13:09.298000097+00:00",
+            "hours": 8.2,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraJ",
+            "start": "2024-10-10T11:12:58.332000017+00:00",
+            "hours": 8.9,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-10-10T11:12:28+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-08T10:53:51+00:00",
+            "hours": 17.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-14T16:33:01+00:00",
+            "hours": 19.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-27T12:58:31+00:00",
+            "hours": 3.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-01T04:26:01+00:00",
+            "hours": 6.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-02T03:55:41+00:00",
+            "hours": 17.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-10T23:15:46+00:00",
+            "hours": 10.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-25T07:09:10+00:00",
+            "hours": 9.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-03-04T08:09:00+00:00",
+            "hours": 13.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraS",
+            "start": "2024-10-11T05:43:32.203999996+00:00",
+            "hours": 7.7,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraA",
+            "start": "2025-03-13T05:38:10.812999964+00:00",
+            "hours": 3.7,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraB",
+            "start": "2025-03-12T17:45:29.417999983+00:00",
+            "hours": 15.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraC",
+            "start": "2025-03-07T17:28:51.752000093+00:00",
+            "hours": 5.0,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraC",
+            "start": "2025-03-12T13:14:16.805999994+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-12T06:09:57.900000095+00:00",
+            "hours": 27.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-11T15:37:07.002000093+00:00",
+            "hours": 6.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-12T13:40:44.743000031+00:00",
+            "hours": 19.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-11T02:52:00.871000051+00:00",
+            "hours": 3.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-12T15:42:05.585999966+00:00",
+            "hours": 17.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-09T06:54:58.970000029+00:00",
+            "hours": 7.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-11T06:31:23.697000027+00:00",
+            "hours": 13.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-12T22:00:14.203999996+00:00",
+            "hours": 11.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraK",
+            "start": "2025-03-12T14:24:45.825999975+00:00",
+            "hours": 18.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraL",
+            "start": "2025-03-12T13:10:13.447000027+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraM",
+            "start": "2025-03-12T07:40:43.838999987+00:00",
+            "hours": 25.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-10T21:28:46.160000086+00:00",
+            "hours": 8.8,
+            "trigger": "stall"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T04:51:32.576999903+00:00",
+            "hours": 8.3,
+            "trigger": "stall"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T13:49:18.628000021+00:00",
+            "hours": 7.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T22:01:04.220999956+00:00",
+            "hours": 5.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraA",
+            "start": "2025-03-13T11:08:39.276999950+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraA",
+            "start": "2025-03-14T07:09:07.125000+00:00",
+            "hours": 6.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraA",
+            "start": "2025-03-15T19:26:05.055999994+00:00",
+            "hours": 3.0,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraB",
+            "start": "2025-03-15T14:02:26.665999889+00:00",
+            "hours": 43.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraH",
+            "start": "2025-03-15T16:26:59.500000+00:00",
+            "hours": 41.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraI",
+            "start": "2025-03-15T13:12:03.131000042+00:00",
+            "hours": 44.6,
+            "trigger": "stall"
+          },
+          {
+            "series": "t4.LoraL",
+            "start": "2025-03-14T06:00:32.048000097+00:00",
+            "hours": 75.8,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t4.LoraR",
+            "start": "2025-03-15T22:26:28.026000023+00:00",
+            "hours": 13.5,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraS",
+            "start": "2025-03-15T15:25:09.016000032+00:00",
+            "hours": 33.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraS",
+            "start": "2025-03-17T01:28:21.803999901+00:00",
+            "hours": 6.1,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraE",
+            "start": "2025-03-20T00:04:39.960000038+00:00",
+            "hours": 6.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraG",
+            "start": "2025-03-25T17:25:25.913000107+00:00",
+            "hours": 2.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraG",
+            "start": "2025-03-25T21:03:48.520999907+00:00",
+            "hours": 9.7,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraG",
+            "start": "2025-03-26T10:06:04.112999916+00:00",
+            "hours": 6.0,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraL",
+            "start": "2025-03-26T00:11:39.421000004+00:00",
+            "hours": 9.0,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t5.LoraL",
+            "start": "2025-04-05T20:51:59+00:00",
+            "hours": 7.0,
+            "trigger": "tf_high"
+          }
+        ]
+      }
+    },
+    {
+      "title": "имитатор + реальные (вес 10)",
+      "weight": 10.0,
+      "containers_other": false,
+      "model": "hgb",
+      "summary": {
+        "defrost_recall": 0.943,
+        "defrost_precision": 0.802,
+        "failure_recall": 0.815,
+        "failure_false": 60,
+        "failure_false_per_sensor_month": 1.57,
+        "door_recall": 0.333,
+        "other_correct": 0.25,
+        "false_failures_flagged": 0.583,
+        "true_failures_flagged": 0.0
+      },
+      "per_test": {
+        "t2": {
+          "defrost_recall": 1.0,
+          "defrost_precision": 0.636,
+          "failure_recall": 1.0,
+          "failure_false": 24,
+          "failure_false_per_sensor_month": 1.25,
+          "door_recall": 0.0,
+          "other_correct": 0.273,
+          "false_failures_flagged": 0.25,
+          "true_failures_flagged": 0.0
+        },
+        "t3": {
+          "defrost_recall": 1.0,
+          "defrost_precision": 0.625,
+          "failure_recall": null,
+          "failure_false": 25,
+          "failure_false_per_sensor_month": 8.61,
+          "door_recall": 0.0,
+          "other_correct": 0.0,
+          "false_failures_flagged": 0.76,
+          "true_failures_flagged": null
+        },
+        "t4": {
+          "defrost_recall": 0.625,
+          "defrost_precision": 1.0,
+          "failure_recall": null,
+          "failure_false": 10,
+          "failure_false_per_sensor_month": 6.35,
+          "door_recall": 1.0,
+          "other_correct": 0.333,
+          "false_failures_flagged": 0.9,
+          "true_failures_flagged": null
+        },
+        "t5": {
+          "defrost_recall": 0.973,
+          "defrost_precision": 0.947,
+          "failure_recall": 0.792,
+          "failure_false": 1,
+          "failure_false_per_sensor_month": 0.07,
+          "door_recall": null,
+          "other_correct": null,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": 0.0
+        }
+      },
+      "counts": {
+        "defrost": {
+          "events": 70,
+          "found": 66,
+          "claimed": 81,
+          "correct": 65
+        },
+        "cooling_failure": {
+          "events": 27,
+          "found": 22,
+          "claimed": 82,
+          "correct": 22
+        },
+        "door": {
+          "events": 6,
+          "found": 2
+        },
+        "other": {
+          "segments": 20,
+          "as_other": 5
+        },
+        "review": {
+          "true_failures": 22,
+          "true_flagged": 0,
+          "false_failures": 60,
+          "false_flagged": 35
+        },
+        "false_failures": [
+          {
+            "series": "t2.LoraC",
+            "start": "2025-03-04T08:42:04+00:00",
+            "hours": 13.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-09-27T10:34:30+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-10-21T11:31:43+00:00",
+            "hours": 22.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-19T08:22:07+00:00",
+            "hours": 3.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-19T11:55:44+00:00",
+            "hours": 4.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-19T16:00:03+00:00",
+            "hours": 4.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-11-30T20:45:54+00:00",
+            "hours": 5.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-01T02:11:22+00:00",
+            "hours": 9.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-01T22:42:28+00:00",
+            "hours": 15.7,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2024-12-08T13:46:46+00:00",
+            "hours": 11.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraD",
+            "start": "2025-01-25T08:45:27+00:00",
+            "hours": 4.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraG",
+            "start": "2024-10-10T12:36:26.582000017+00:00",
+            "hours": 4.4,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t2.LoraG",
+            "start": "2024-10-17T13:30:58.628999949+00:00",
+            "hours": 5.9,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraH",
+            "start": "2024-10-10T01:12:33.158999920+00:00",
+            "hours": 18.2,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-10-10T11:12:28+00:00",
+            "hours": 7.3,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-08T10:53:51+00:00",
+            "hours": 17.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-14T16:33:01+00:00",
+            "hours": 19.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2024-12-16T06:06:30+00:00",
+            "hours": 9.9,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-01T04:26:01+00:00",
+            "hours": 6.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-02T03:55:41+00:00",
+            "hours": 17.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-10T23:15:46+00:00",
+            "hours": 10.5,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-01-25T07:09:10+00:00",
+            "hours": 9.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t2.LoraK",
+            "start": "2025-03-04T08:09:00+00:00",
+            "hours": 13.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t2.LoraS",
+            "start": "2024-10-11T05:43:32.203999996+00:00",
+            "hours": 7.7,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraA",
+            "start": "2025-03-13T05:38:10.812999964+00:00",
+            "hours": 3.7,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraB",
+            "start": "2025-03-11T08:39:03.325999975+00:00",
+            "hours": 2.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraB",
+            "start": "2025-03-11T15:34:18.798000097+00:00",
+            "hours": 2.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraB",
+            "start": "2025-03-12T17:45:29.417999983+00:00",
+            "hours": 15.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraC",
+            "start": "2025-03-12T13:14:16.805999994+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraD",
+            "start": "2025-03-13T06:14:37.236000061+00:00",
+            "hours": 3.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-08T04:22:28.117000103+00:00",
+            "hours": 3.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-11T23:36:13.141999960+00:00",
+            "hours": 2.4,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-12T06:09:57.900000095+00:00",
+            "hours": 27.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-11T15:37:07.002000093+00:00",
+            "hours": 6.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-12T10:55:07.625999928+00:00",
+            "hours": 2.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-12T13:40:44.743000031+00:00",
+            "hours": 19.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-11T02:52:00.871000051+00:00",
+            "hours": 3.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-12T15:42:05.585999966+00:00",
+            "hours": 17.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-11T06:31:23.697000027+00:00",
+            "hours": 13.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-12T22:00:14.203999996+00:00",
+            "hours": 11.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraK",
+            "start": "2025-03-12T14:24:45.825999975+00:00",
+            "hours": 18.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraL",
+            "start": "2025-03-12T10:54:49.062999964+00:00",
+            "hours": 2.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraL",
+            "start": "2025-03-12T13:10:13.447000027+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraM",
+            "start": "2025-03-10T18:57:17.164000034+00:00",
+            "hours": 2.2,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraM",
+            "start": "2025-03-12T07:40:43.838999987+00:00",
+            "hours": 25.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-10T21:28:46.160000086+00:00",
+            "hours": 8.8,
+            "trigger": "stall"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T04:51:32.576999903+00:00",
+            "hours": 8.3,
+            "trigger": "stall"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T13:49:18.628000021+00:00",
+            "hours": 7.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T22:01:04.220999956+00:00",
+            "hours": 5.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraA",
+            "start": "2025-03-14T07:09:07.125000+00:00",
+            "hours": 6.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraA",
+            "start": "2025-03-15T19:26:05.055999994+00:00",
+            "hours": 3.0,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraB",
+            "start": "2025-03-15T14:02:26.665999889+00:00",
+            "hours": 43.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraG",
+            "start": "2025-03-15T22:19:54.351999998+00:00",
+            "hours": 3.2,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t4.LoraH",
+            "start": "2025-03-15T16:26:59.500000+00:00",
+            "hours": 41.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraI",
+            "start": "2025-03-15T13:12:03.131000042+00:00",
+            "hours": 44.6,
+            "trigger": "stall"
+          },
+          {
+            "series": "t4.LoraL",
+            "start": "2025-03-14T06:00:32.048000097+00:00",
+            "hours": 75.8,
+            "trigger": "tf_low"
+          },
+          {
+            "series": "t4.LoraR",
+            "start": "2025-03-15T22:26:28.026000023+00:00",
+            "hours": 13.5,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraR",
+            "start": "2025-03-16T12:10:31.943000078+00:00",
+            "hours": 3.0,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraS",
+            "start": "2025-03-15T15:25:09.016000032+00:00",
+            "hours": 33.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t5.LoraE",
+            "start": "2025-03-26T04:10:15.526999950+00:00",
+            "hours": 2.5,
+            "trigger": "tf_high"
+          }
+        ]
+      }
+    },
+    {
+      "title": "имитатор + реальные (вес 10) + «прочее» в контейнерах",
+      "weight": 10.0,
+      "containers_other": true,
+      "model": "rf",
+      "summary": {
+        "defrost_recall": 0.843,
+        "defrost_precision": 0.841,
+        "failure_recall": 0.037,
+        "failure_false": 13,
+        "failure_false_per_sensor_month": 0.34,
+        "door_recall": 0.0,
+        "other_correct": 0.6,
+        "false_failures_flagged": 1.0,
+        "true_failures_flagged": 1.0
+      },
+      "per_test": {
+        "t2": {
+          "defrost_recall": 0.733,
+          "defrost_precision": 0.769,
+          "failure_recall": 0.333,
+          "failure_false": 0,
+          "failure_false_per_sensor_month": 0.0,
+          "door_recall": 0.0,
+          "other_correct": 0.455,
+          "false_failures_flagged": null,
+          "true_failures_flagged": 1.0
+        },
+        "t3": {
+          "defrost_recall": 0.8,
+          "defrost_precision": 0.615,
+          "failure_recall": null,
+          "failure_false": 9,
+          "failure_false_per_sensor_month": 3.1,
+          "door_recall": 0.0,
+          "other_correct": 0.667,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": null
+        },
+        "t4": {
+          "defrost_recall": 0.625,
+          "defrost_precision": 1.0,
+          "failure_recall": null,
+          "failure_false": 4,
+          "failure_false_per_sensor_month": 2.54,
+          "door_recall": 0.0,
+          "other_correct": 0.833,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": null
+        },
+        "t5": {
+          "defrost_recall": 0.946,
+          "defrost_precision": 0.921,
+          "failure_recall": 0.0,
+          "failure_false": 0,
+          "failure_false_per_sensor_month": 0.0,
+          "door_recall": null,
+          "other_correct": null,
+          "false_failures_flagged": null,
+          "true_failures_flagged": null
+        }
+      },
+      "counts": {
+        "defrost": {
+          "events": 70,
+          "found": 59,
+          "claimed": 69,
+          "correct": 58
+        },
+        "cooling_failure": {
+          "events": 27,
+          "found": 1,
+          "claimed": 14,
+          "correct": 1
+        },
+        "door": {
+          "events": 6,
+          "found": 0
+        },
+        "other": {
+          "segments": 20,
+          "as_other": 12
+        },
+        "review": {
+          "true_failures": 1,
+          "true_flagged": 1,
+          "false_failures": 13,
+          "false_flagged": 13
+        },
+        "false_failures": [
+          {
+            "series": "t3.LoraB",
+            "start": "2025-03-12T17:45:29.417999983+00:00",
+            "hours": 15.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraC",
+            "start": "2025-03-12T13:14:16.805999994+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-12T06:09:57.900000095+00:00",
+            "hours": 27.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-12T13:40:44.743000031+00:00",
+            "hours": 19.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-12T15:42:05.585999966+00:00",
+            "hours": 17.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraK",
+            "start": "2025-03-12T14:24:45.825999975+00:00",
+            "hours": 18.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraL",
+            "start": "2025-03-12T13:10:13.447000027+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraM",
+            "start": "2025-03-12T07:40:43.838999987+00:00",
+            "hours": 25.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraR",
+            "start": "2025-03-12T13:49:18.628000021+00:00",
+            "hours": 7.8,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t4.LoraB",
+            "start": "2025-03-15T14:02:26.665999889+00:00",
+            "hours": 43.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraH",
+            "start": "2025-03-15T16:26:59.500000+00:00",
+            "hours": 41.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraI",
+            "start": "2025-03-15T13:12:03.131000042+00:00",
+            "hours": 44.6,
+            "trigger": "stall"
+          },
+          {
+            "series": "t4.LoraS",
+            "start": "2025-03-15T15:25:09.016000032+00:00",
+            "hours": 33.8,
+            "trigger": "t_high"
+          }
+        ]
+      }
+    },
+    {
+      "title": "имитатор + реальные (вес 10) + «прочее» в контейнерах",
+      "weight": 10.0,
+      "containers_other": true,
+      "model": "hgb",
+      "summary": {
+        "defrost_recall": 0.857,
+        "defrost_precision": 0.937,
+        "failure_recall": 0.074,
+        "failure_false": 13,
+        "failure_false_per_sensor_month": 0.34,
+        "door_recall": 0.0,
+        "other_correct": 0.65,
+        "false_failures_flagged": 0.923,
+        "true_failures_flagged": 0.0
+      },
+      "per_test": {
+        "t2": {
+          "defrost_recall": 0.733,
+          "defrost_precision": 0.769,
+          "failure_recall": 0.0,
+          "failure_false": 0,
+          "failure_false_per_sensor_month": 0.0,
+          "door_recall": 0.0,
+          "other_correct": 0.545,
+          "false_failures_flagged": null,
+          "true_failures_flagged": null
+        },
+        "t3": {
+          "defrost_recall": 0.9,
+          "defrost_precision": 1.0,
+          "failure_recall": null,
+          "failure_false": 10,
+          "failure_false_per_sensor_month": 3.45,
+          "door_recall": 0.0,
+          "other_correct": 0.667,
+          "false_failures_flagged": 0.9,
+          "true_failures_flagged": null
+        },
+        "t4": {
+          "defrost_recall": 0.5,
+          "defrost_precision": 1.0,
+          "failure_recall": null,
+          "failure_false": 3,
+          "failure_false_per_sensor_month": 1.9,
+          "door_recall": 0.0,
+          "other_correct": 0.833,
+          "false_failures_flagged": 1.0,
+          "true_failures_flagged": null
+        },
+        "t5": {
+          "defrost_recall": 0.973,
+          "defrost_precision": 0.973,
+          "failure_recall": 0.083,
+          "failure_false": 0,
+          "failure_false_per_sensor_month": 0.0,
+          "door_recall": null,
+          "other_correct": null,
+          "false_failures_flagged": null,
+          "true_failures_flagged": 0.0
+        }
+      },
+      "counts": {
+        "defrost": {
+          "events": 70,
+          "found": 60,
+          "claimed": 63,
+          "correct": 59
+        },
+        "cooling_failure": {
+          "events": 27,
+          "found": 2,
+          "claimed": 15,
+          "correct": 2
+        },
+        "door": {
+          "events": 6,
+          "found": 0
+        },
+        "other": {
+          "segments": 20,
+          "as_other": 13
+        },
+        "review": {
+          "true_failures": 2,
+          "true_flagged": 0,
+          "false_failures": 13,
+          "false_flagged": 12
+        },
+        "false_failures": [
+          {
+            "series": "t3.LoraB",
+            "start": "2025-03-12T17:45:29.417999983+00:00",
+            "hours": 15.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraC",
+            "start": "2025-03-12T13:14:16.805999994+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraG",
+            "start": "2025-03-12T06:09:57.900000095+00:00",
+            "hours": 27.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraH",
+            "start": "2025-03-12T13:40:44.743000031+00:00",
+            "hours": 19.6,
+            "trigger": "t_high"
+          },
+          {
+            "series": "t3.LoraI",
+            "start": "2025-03-12T15:42:05.585999966+00:00",
+            "hours": 17.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-11T06:31:23.697000027+00:00",
+            "hours": 13.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraJ",
+            "start": "2025-03-12T22:00:14.203999996+00:00",
+            "hours": 11.3,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraK",
+            "start": "2025-03-12T14:24:45.825999975+00:00",
+            "hours": 18.9,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraL",
+            "start": "2025-03-12T13:10:13.447000027+00:00",
+            "hours": 20.1,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t3.LoraM",
+            "start": "2025-03-12T07:40:43.838999987+00:00",
+            "hours": 25.6,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraB",
+            "start": "2025-03-15T14:02:26.665999889+00:00",
+            "hours": 43.8,
+            "trigger": "tf_high"
+          },
+          {
+            "series": "t4.LoraI",
+            "start": "2025-03-15T13:12:03.131000042+00:00",
+            "hours": 44.6,
+            "trigger": "stall"
+          },
+          {
+            "series": "t4.LoraS",
+            "start": "2025-03-15T15:25:09.016000032+00:00",
+            "hours": 33.8,
+            "trigger": "t_high"
+          }
+        ]
+      }
+    }
+  ],
+  "sensor_days": {
+    "t2": 576.3,
+    "t3": 87.1,
+    "t4": 47.2,
+    "t5": 438.6
+  }
+}

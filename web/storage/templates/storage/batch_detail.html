@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ batch.name }} · Плодохранилище{% endblock %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'batch-workflow.css' %}">{% endblock %}
+{% block content %}
+<p class="workflow-crumb"><a href="{% url 'storage:batch_list' %}">Партии</a> <span aria-hidden="true">/</span> {{ batch.name }}</p>
+<header class="page-header">
+  <div>
+    <p class="page-kicker">Карточка партии</p>
+    <h1>{{ batch.name }}</h1>
+    <p class="page-subtitle">{{ variety.name|default:batch.variety_code }} · {{ batch.chamber.site.name }} · {% if multi_chamber %}Камер: {{ allocations|length }}{% else %}<a href="{{ batch_graph_url }}">{{ batch.chamber.name }}</a>{% endif %}</p>
+  </div>
+  <div class="page-actions">
+    {% if multi_chamber %}
+      <a class="button button-secondary" href="#rooms">Загрузить CSV по камерам</a>
+    {% else %}
+      <a class="button{% if snapshot %} button-secondary{% endif %}" href="{% url 'storage:measurement_import' batch.chamber.pk %}?batch={{ batch.pk }}{% if batch_main_sensor %}&amp;sensor={{ batch_main_sensor.pk }}{% endif %}">Загрузить CSV</a>
+    {% endif %}
+    <form method="post" action="#analysis">
+      {% csrf_token %}
+      <button{% if not snapshot %} class="button-secondary"{% endif %} type="submit" name="action" value="analyze">Рассчитать по измерениям</button>
+    </form>
+    {% if snapshot %}<a class="button button-secondary" href="{% url 'storage:batch_pdf' batch.pk %}">Скачать отчёт PDF</a>{% endif %}
+  </div>
+</header>
+
+{% if batch.chamber.site.is_demo %}<p class="notice">Демонстрационная партия. Показания датчиков синтетические.{% if weighings %} Контрольные взвешивания учебные.{% endif %}</p>{% endif %}
+<dl class="metrics-grid batch-metrics">
+  <div class="metric">
+    <dt class="metric-label">Масса при закладке</dt>
+    <dd class="metric-value">{{ batch.mass_kg|floatformat:"2g" }} кг</dd>
+  </div>
+  <div class="metric">
+    <dt class="metric-label">Период хранения</dt>
+    <dd class="metric-value">{{ batch.loaded_at|date:"d.m.Y" }}{% if batch.closed_at %} — {{ batch.closed_at|date:"d.m.Y" }}{% endif %}</dd>
+    <dd class="metric-meta">{% if batch.closed_at %}{{ batch.loaded_at|timesince:batch.closed_at }} · Хранение завершено{% else %}На хранении{% endif %}</dd>
+  </div>
+  <div class="metric">
+    {% if multi_chamber %}
+      <dt class="metric-label">Камеры хранения</dt>
+      <dd class="metric-value">{{ allocations|length }}</dd>
+      <dd class="metric-meta">{% for row in allocations %}{{ row.chamber.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+    {% else %}
+      <dt class="metric-label">Основной датчик</dt>
+      <dd class="metric-value">{{ batch_main_sensor.name|default:"Требуется настройка" }}</dd>
+      {% if batch_main_sensor.position %}<dd class="metric-meta">{{ batch_main_sensor.position }}</dd>{% endif %}
+    {% endif %}
+  </div>
+</dl>
+
+<nav class="section-nav" aria-label="Разделы партии">
+  <a href="#rooms">Камеры · {{ allocations|length }}</a>
+  <a href="#analysis">Анализ партии</a>
+  {% if snapshot %}<a href="#events">Предупреждения · {{ incident_warnings|length }}</a>{% endif %}
+  {% if not multi_chamber or weighings %}<a href="#weighings">Контрольные взвешивания · {{ weighings|length }}</a>{% endif %}
+</nav>
+
+<section id="rooms" class="surface" aria-labelledby="rooms-heading">
+  <div class="section-heading">
+    <h2 id="rooms-heading">Камеры партии</h2>
+    <a class="button button-secondary" href="{% url 'storage:batch_placements' batch.pk %}">Распределить по камерам</a>
+  </div>
+  <div class="table-wrap">
+    <table class="allocation-table">
+      <thead><tr><th scope="col">Камера</th><th scope="col">Масса при закладке</th>{% if multi_chamber %}<th scope="col">Убыль по камере</th>{% endif %}<th scope="col">Измерения</th></tr></thead>
+      <tbody>
+      {% for row in allocations %}
+        <tr>
+          <td><strong>{{ row.chamber.name }}</strong></td>
+          <td>{{ row.mass_kg|floatformat:"-2g" }} кг</td>
+          {% if multi_chamber %}
+            <td>
+              {% if row.report.loss %}<strong>{{ row.report.loss.loss_kg|floatformat:1 }} кг</strong> · {{ row.report.loss.loss_pct|floatformat:2 }} %
+              {% elif row.report %}{% firstof row.report.loss_error row.report.analysis_error 'Оценка недоступна' %}
+              {% else %}Ожидает расчёта{% endif %}
+              {% if row.report.conclusion %}
+                <details>
+                  <summary>Заключение по камере</summary>
+                  <p>{{ row.report.conclusion }}</p>
+                  {% if row.report.measurement_flags %}
+                    <p>Отметки качества измерений</p>
+                    <ul>{% for flag, count in row.report.measurement_flags %}<li>{{ flag }} — {{ count }}</li>{% endfor %}</ul>
+                  {% endif %}
+                  {% if row.report.chain %}<ol>{% for step in row.report.chain %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+                </details>
+              {% endif %}
+            </td>
+          {% endif %}
+          <td class="allocation-links">
+            <a href="{{ row.graph_url }}" aria-label="Графики: {{ row.chamber.name }}">Графики</a>
+            <a href="{% url 'storage:measurement_import' row.chamber.pk %}?batch={{ batch.pk }}" aria-label="Загрузить CSV: {{ row.chamber.name }}">Загрузить CSV</a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="analysis" class="surface" aria-labelledby="analysis-heading">
+  <div class="section-heading">
+    <div>
+      <h2 id="analysis-heading">Анализ партии</h2>
+      {% if snapshot %}
+        <p class="muted">Последний сохранённый расчёт · {{ snapshot.calculated_at|date:"d.m.Y H:i" }}</p>
+      {% endif %}
+    </div>
+    {% if snapshot %}<span class="status-chip status-chip--neutral">Расчёт сохранён</span>{% endif %}
+  </div>
+  {% if analysis_error %}<p class="notice error" role="alert">{{ analysis_error }}</p>{% endif %}
+  {% if snapshot %}
+    {% with report=snapshot.payload loss=snapshot.payload.loss %}
+      <p class="workflow-period">Данные за {{ report.period_start }} — {{ report.period_end }}{% if report.measurement_count is not None %} · {{ report.measurement_count|floatformat:"0g" }} измерений{% endif %}</p>
+      {% if report.classifier_warning %}<p class="notice">{{ report.classifier_warning }}</p>{% endif %}
+      {% if result %}<p class="workflow-verdict"><strong>{{ result.conclusion.verdict_title|capfirst }}.</strong> {{ report.conclusion }}</p>
+      {% else %}<p class="workflow-verdict">{{ report.conclusion }}</p>{% endif %}
+
+      <h3>Оценка убыли массы</h3>
+      {% if loss %}
+        <dl class="metrics-grid batch-metrics">
+          <div class="metric">
+            <dt class="metric-label">{% if multi_chamber %}Общая убыль по камерам{% else %}Расчётная убыль{% endif %}</dt>
+            <dd class="metric-value">{{ loss.loss_kg|floatformat:1 }} кг</dd>
+            <dd class="metric-meta">{{ loss.loss_pct|floatformat:2 }} % от массы при закладке{% if multi_chamber %} · сумма оценок по камерам{% endif %}</dd>
+          </div>
+          {% if loss.coverage is not None %}
+            <div class="metric">
+              <dt class="metric-label">{% if multi_chamber %}Минимальное покрытие по камерам{% else %}Покрытие периода{% endif %}</dt>
+              <dd class="metric-value">{% widthratio loss.coverage 1 100 %} %</dd>
+              <dd class="metric-meta">Период с достоверными измерениями</dd>
+            </div>
+          {% endif %}
+          {% if batch.price_per_kg %}
+            <div class="metric">
+              <dt class="metric-label">Стоимость убыли</dt>
+              <dd class="metric-value">{{ loss.loss_money|floatformat:"0g" }} руб.</dd>
+            </div>
+          {% endif %}
+          {% if loss.norm_pct is not None %}
+            <div class="metric">
+              <dt class="metric-label">Норма за период</dt>
+              <dd class="metric-value">{{ loss.norm_pct|floatformat:2 }} %</dd>
+              {% if not loss.norm_complete %}<dd class="metric-meta">Доступна для части периода</dd>{% endif %}
+            </div>
+          {% endif %}
+        </dl>
+        {% if norm and not norm.verified %}<p class="muted">Таблица нормы убыли требует сверки с первоисточником.</p>{% endif %}
+        {% if loss.weighings %}
+          <details>
+            <summary>Сравнение со взвешиваниями</summary>
+            <p class="muted">Расхождение до уточнения — {{ loss.rmse_before|floatformat:2 }} п. п., после — {{ loss.rmse_after|floatformat:2 }} п. п. Множитель по взвешиваниям — {{ loss.calibration|floatformat:2 }}.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Дата</th><th scope="col">Убыль по весам, %</th><th scope="col">До уточнения, %</th><th scope="col">После уточнения, %</th></tr></thead>
+                <tbody>
+                  {% for item in report.weighings %}
+                    {% if item.actual is not None %}
+                      <tr><td>{{ item.date }}</td><td>{{ item.actual|floatformat:2 }}</td><td>{{ item.before|floatformat:2 }}</td><td>{{ item.after|floatformat:2 }}</td></tr>
+                    {% endif %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        {% endif %}
+      {% elif report.loss_error %}
+        <p class="notice">{{ report.loss_error }}</p>
+      {% endif %}
+
+      {% if report.measurement_flags %}
+        <details><summary>Качество измерений</summary><ul>{% for flag, count in report.measurement_flags %}<li>{{ flag }} — {{ count }}</li>{% endfor %}</ul></details>
+      {% endif %}
+      {% if report.violations %}
+        <details>
+          <summary>Нарушения режима · {{ report.violations|length }}</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Вид</th>{% if result %}<th scope="col">Начало</th><th scope="col">Конец</th>{% endif %}<th scope="col">Длительность, ч</th></tr></thead>
+              <tbody>
+                {% if result %}
+                  {% for item in result.conclusion.violations %}
+                    <tr><td>{{ item.title }}</td><td>{{ item.start|date:"d.m.Y H:i" }}</td><td>{{ item.end|date:"d.m.Y H:i" }}</td><td>{{ item.hours|floatformat:2 }}</td></tr>
+                  {% endfor %}
+                {% else %}
+                  {% for item in report.violations %}<tr><td>{{ item.title }}</td><td>{{ item.hours|floatformat:2 }}</td></tr>{% endfor %}
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      {% endif %}
+      {% if analysis_chain or variety.source %}
+        <details>
+          <summary>Как получено заключение</summary>
+          {% if variety and not variety.verified %}<p class="notice">Справочный режим сорта требует сверки с первоисточником.</p>{% endif %}
+          {% if variety.source %}<p class="muted">Источник режима — {{ variety.source }}.</p>{% endif %}
+          {% if analysis_chain %}<ol>{% for step in analysis_chain %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+        </details>
+      {% endif %}
+    {% endwith %}
+    <p class="muted">После загрузки новых измерений{% if not multi_chamber %} или записи взвешивания{% endif %} пересчитайте партию.</p>
+  {% else %}
+    <p class="empty-state">Загрузите показания {% if multi_chamber %}основных датчиков всех камер партии{% else %}основного датчика{% endif %} за период хранения и нажмите «Рассчитать по измерениям».</p>
+  {% endif %}
+</section>
+
+{% if snapshot %}
+  <section id="events" class="surface" aria-labelledby="batch-events-heading">
+    <div class="section-heading">
+      <h2 id="batch-events-heading">Предупреждения и рекомендации</h2>
+      {% if multi_chamber %}<a href="#rooms">Все камеры партии</a>{% else %}<a href="{{ batch_graph_url }}">Открыть графики камеры</a>{% endif %}
+    </div>
+    {% if incident_warnings %}
+      {% include "storage/incident_table.html" with items=incident_warnings only %}
+    {% elif classifier_warning or snapshot.payload.classifier_warning %}
+      <p class="empty-state">Для предупреждений по распознанным событиям нужна модель распознавания.</p>
+    {% else %}
+      <p class="empty-state">Событий, требующих проверки, за расчётный период не выявлено.</p>
+    {% endif %}
+    {% if review_events %}
+      <details>
+        <summary>Наблюдения без тревоги · {{ review_events|length }}</summary>
+        <p class="muted">Здесь показаны отклонения с неизвестной причиной и гипотезы модели, которые можно сверить с графиком.</p>
+        {% include "storage/incident_table.html" with items=review_events only %}
+      </details>
+    {% endif %}
+    {% if routine_events %}
+      <details>
+        <summary>Распознанные штатные события · {{ routine_events|length }}</summary>
+        {% if routine_events|length > 50 %}<p class="muted">Показано 50 последних эпизодов.</p>{% endif %}
+        {% include "storage/incident_table.html" with items=routine_events|slice:":50" only %}
+      </details>
+    {% endif %}
+  </section>
+{% endif %}
+
+{% if not multi_chamber or weighings %}
+<section id="weighings" class="surface" aria-labelledby="batch-weighings-heading">
+  <div class="section-heading">
+    <div>
+      <h2 id="batch-weighings-heading">Контрольные взвешивания</h2>
+      <p class="muted">{% if multi_chamber %}Сохранённые взвешивания образца доступны для просмотра. Суммарная убыль рассчитана по показаниям каждой камеры.{% else %}Взвесьте тот же образец спустя время, чтобы уточнить расчёт убыли.{% endif %}</p>
+    </div>
+    {% if batch.sample_initial_kg %}<span class="status-chip status-chip--neutral">Исходная масса образца · {{ batch.sample_initial_kg|floatformat:3 }} кг</span>{% endif %}
+  </div>
+  <div class="workflow-split">
+    <div>
+      {% if weighings %}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Время</th><th scope="col">Масса образца, кг</th></tr></thead>
+            <tbody>{% for item in weighings %}
+              <tr><td>{{ item.date|date:"d.m.Y H:i" }}</td><td>{{ item.sample_kg|floatformat:3 }}</td></tr>
+            {% endfor %}</tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty-state">Пока взвешиваний нет. Расчёт убыли доступен по показаниям датчика.</p>
+      {% endif %}
+    </div>
+    {% if form and not multi_chamber %}
+      <form method="post" class="form workflow-entry" action="#weighings">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" name="action" value="weigh">Записать взвешивание</button>
+      </form>
+    {% elif not multi_chamber %}
+      <p class="empty-state">Чтобы записывать взвешивания, укажите исходную массу образца в карточке партии в админке.</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

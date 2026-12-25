@@ -1,0 +1,31 @@
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Время</th><th scope="col">Событие</th><th scope="col">Что проверить</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>
+            {% if item.start %}
+              <time datetime="{{ item.start|date:'c' }}">{{ item.start|date:"d.m.Y H:i" }}</time>
+              {% if item.end and item.end != item.start %} — <time datetime="{{ item.end|date:'c' }}">{{ item.end|date:"d.m.Y H:i" }}</time>{% endif %}
+            {% else %}—{% endif %}
+            {% if item.graph_url %}<br><a href="{{ item.graph_url }}" aria-label="График эпизода «{{ item.title }}»{% if item.chamber_name %} · {{ item.chamber_name }}{% endif %}">График эпизода</a>{% endif %}
+          </td>
+          <td>
+            {% if item.level == "critical" %}<strong>Срочная проверка</strong><br>
+            {% elif item.level == "review" %}<strong>Без тревоги</strong><br>
+            {% elif item.level == "warning" and item.kind != "condensation" %}<strong>Требует подтверждения</strong><br>{% endif %}
+            {% if item.observation %}{{ item.observation }}<br><span class="muted">Оценка причины — {{ item.title|lower }}.</span>{% else %}{{ item.title }}{% endif %}
+            {% if item.chamber_name %}<br><span class="muted">{{ item.chamber_name }}</span>{% endif %}
+            {% if item.text and item.text != item.title %}<br>{{ item.text }}{% endif %}
+            {% if item.observation_detail %}<br>{{ item.observation_detail }}{% endif %}
+            {% if item.rule %}<br><span class="muted">Правило {{ item.rule }}</span>{% endif %}
+            {% if item.confidence is not None %}<br><span class="muted">Оценка модели {{ item.confidence|floatformat:1 }} %</span>{% endif %}
+            {% if item.reference %}<br><strong>{{ item.reference }}</strong>{% endif %}
+          </td>
+          <td>{{ item.action|default:"—" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

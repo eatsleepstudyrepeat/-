@@ -1,0 +1,24 @@
+{
+  "name": "Гала, камера 1",
+  "variety": "gala",
+  "start": "2025-10-01T00:00:00+00:00",
+  "mass_kg": 40000.0,
+  "price_per_kg": 55.0,
+  "weighings": [
+    {
+      "date": "2025-10-31T00:00:00+00:00",
+      "sample_initial_kg": 20.0,
+      "sample_kg": 19.911
+    }
+  ],
+  "synthetic": {
+    "seed": 7,
+    "days": 35.0
+  },
+  "site": {
+    "name": "Демонстрационное плодохранилище",
+    "latitude": 43.49,
+    "longitude": 43.61,
+    "timezone": "Europe/Moscow"
+  }
+}

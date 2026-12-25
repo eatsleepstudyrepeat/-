@@ -1,0 +1,91 @@
+.camera-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-bottom: .85rem;
+}
+
+.camera-header .status-chip { margin-bottom: .55rem; }
+.camera-section-nav { margin-block: 1.15rem; }
+.camera-panel { margin-block: 1rem; scroll-margin-top: 6rem; }
+.camera-panel-heading h2 { margin: 0; }
+.camera-panel-heading p { margin: .3rem 0 0; }
+
+.camera-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr));
+  margin-block: .85rem 0;
+}
+
+.camera-metrics .metric-value {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.camera-metrics .metric-value span { font-size: .56em; }
+.camera-metric-attention { background: #fff6e5; border-color: #efdbb7; }
+.camera-quality-note { margin: .75rem 0 0; color: #825431; }
+
+.camera-event-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.camera-controls,
+.camera-batch-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  align-items: end;
+  margin: 1rem 0;
+}
+
+.camera-controls > div { flex: 0 1 13rem; min-width: 0; }
+.camera-batch-select > div { flex: 0 1 20rem; min-width: 0; }
+.camera-controls select, .camera-batch-select select { width: 100%; }
+.camera-controls > a { align-self: center; margin-top: 1.35rem; }
+.camera-results-count { margin: 1rem 0 .45rem; }
+.camera-panel .table-wrap { border: 1px solid var(--border); border-radius: .65rem; }
+.camera-panel table { min-width: 39rem; }
+.camera-panel tbody tr:last-child td { border-bottom: 0; }
+.camera-panel td { vertical-align: top; }
+.camera-panel td:first-child { width: 23%; }
+.camera-panel td:last-child { width: 34%; }
+
+.camera-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.camera-episode {
+  padding: .8rem 1rem;
+  margin: .9rem 0;
+  border: 1px solid #efdbb7;
+  border-radius: .65rem;
+  background: #fff6e5;
+}
+
+.camera-episode p { margin: .3rem 0 0; }
+.camera-chart-period { margin-top: 1rem; }
+.camera-detail .series-chart {
+  background: #fbfdfc;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  padding: 1rem;
+  margin: .8rem 0 0;
+}
+
+.camera-detail .series-chart figcaption { font-weight: 650; }
+.camera-detail .series-chart .legend { margin-bottom: 0; }
+.camera-register { text-align: right; }
+
+@media (max-width: 560px) {
+  .camera-controls > div, .camera-batch-select > div { flex-basis: 100%; }
+  .camera-controls > a { margin-top: 0; }
+  .camera-detail .series-chart { padding-inline: .5rem; }
+}

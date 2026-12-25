@@ -1,0 +1,969 @@
+# База знаний системы контроля режима хранения плодовой продукции.
+# Исходное наполнение. Хранится отдельно от кода и редактируется без его изменения
+# (ТЗ, п. 4.6.2). Записи с verified: false внесены по вторичным источникам или по
+# проектному решению — перед защитой их нужно сверить с официальным текстом документа.
+title: База знаний режима хранения яблок
+version: "1.0"
+
+parameters:
+  # --- Достоверность измерений (ТЗ, п. 4.1.1.3) ---
+  quality.rh_max: {value: 100, unit: "%", title: "Влажность выше этого значения недостоверна"}
+  quality.t_min: {value: -40, unit: "°C", title: "Нижняя граница возможной температуры"}
+  quality.t_max: {value: 60, unit: "°C", title: "Верхняя граница возможной температуры"}
+  quality.stuck_minutes: {value: 180, unit: мин, title: "Показания без изменений дольше этого времени недостоверны",
+                          source: проектное решение}
+  quality.gap_factor: {value: 3, title: "Пропуск — разрыв больше стольких шагов записи"}
+  quality.gap_min_minutes: {value: 10, unit: мин, title: "Наименьшая длительность пропуска"}
+
+  # --- Распознавание событий ---
+  events.review_confidence: {value: 0.5, title: "Событие с уверенностью модели ниже этой требует подтверждения технолога",
+                             source: "проверка на реальной камере (docs/RESULTS.md)"}
+  events.failure_min_hours: {value: 3, unit: ч, title: "Отказ охлаждения короче этого времени требует подтверждения",
+                             source: "проверка на реальной камере (docs/RESULTS.md)"}
+  events.note_window_hours: {value: 12, unit: ч, title: "Отказ, начавшийся в течение этого времени после загрузки или смены уставки, требует подтверждения",
+                             source: "проверка на реальной камере (docs/RESULTS.md)"}
+
+  # --- Режим хранения (ГОСТ 27819-88) ---
+  regime.t_tolerance: {value: 0.5, unit: "°C", title: "Допуск по температуре (погрешность измерения)",
+                       source: "ГОСТ 27819-88, п. 5.2.6", verified: false}
+  regime.rh_tolerance: {value: 3, unit: "%", title: "Допуск по влажности (погрешность измерения)",
+                        source: "ГОСТ 27819-88, п. 5.2.7", verified: false}
+  regime.min_violation_minutes: {value: 60, unit: мин, title: "Отклонение короче этого времени нарушением не считается",
+                                 source: "проектное решение: оттайка и открытие дверей кратковременны"}
+  regime.cooldown_hours: {value: 48, unit: ч, title: "Срок доведения температуры до режима после загрузки",
+                          source: "ГОСТ 27819-88, п. 4.1", verified: false}
+  regime.freeze_margin: {value: 0.5, unit: "°C", title: "Запас над точкой замерзания культуры, ниже которого — риск подмораживания",
+                         source: "проектное решение (погрешность датчика ±0,5 °C)"}
+  regime.t_swing_max: {value: 2, unit: "°C", title: "Допустимые колебания температуры воздуха за сутки",
+                       source: "ГОСТ 27819-88, п. 4.1", verified: false}
+  regime.condensation_margin: {value: 0.3, unit: "°C", title: "Точка росы воздуха выше температуры плода на столько — влага выпадает на плодах",
+                               source: "проектное решение: погрешность точки росы у насыщения около 0,2 °C; на реальной камере (Mendeley) превышение 0,3 °C — в 0–0,7 % времени"}
+  regime.condensation_minutes: {value: 30, unit: мин, title: "Конденсация дольше этого времени отмечается в заключении",
+                                source: проектное решение}
+
+  # --- Очаг нагрева (один датчик теплеет относительно остальных) ---
+  hot_spot.delta: {value: 1.0, unit: "°C", title: "Рост отклонения датчика от остальных сверх обычного, означающий очаг нагрева",
+                   source: "проектное решение (две погрешности датчика ±0,5 °C); на реальной камере (Mendeley) ложных очагов нет"}
+  hot_spot.min_hours: {value: 6, unit: ч, title: "Наименьшая длительность очага нагрева", source: проектное решение}
+  hot_spot.min_sensors: {value: 3, title: "Наименьшее число датчиков в камере для поиска очагов", source: проектное решение}
+  hot_spot.baseline_days: {value: 7, unit: сут, title: "За сколько суток берётся обычное отклонение датчика от остальных",
+                           source: проектное решение}
+  hot_spot.note_window_hours: {value: 24, unit: ч, title: "Очаг, начавшийся в течение этого времени после загрузки, открытия двери или обслуживания, требует подтверждения",
+                               source: "проверка на реальной камере (docs/RESULTS.md): тёплые плоды после загрузки прогревают соседние контейнеры"}
+  hot_spot.critical_rise: {value: 3, unit: "°C", title: "Рост отклонения, при котором очаг нагрева — аварийная тревога",
+                           source: проектное решение}
+
+  # --- Заключение о соответствии режима ---
+  conclusion.min_coverage: {value: 0.5, title: "Наименьшая доля достоверных данных для заключения",
+                            source: "ТЗ, п. 4.2.2; проектное решение"}
+  conclusion.minor_share: {value: 2, unit: "%", title: "Доля времени вне режима, до которой нарушения считаются замечаниями",
+                           source: проектное решение}
+  conclusion.major_share: {value: 10, unit: "%", title: "Доля времени вне режима, означающая грубое нарушение",
+                           source: проектное решение}
+  conclusion.severe_t_excess: {value: 2, unit: "°C", title: "Превышение температуры, означающее грубое нарушение",
+                               source: проектное решение}
+  conclusion.severe_t_low: {value: 1, unit: "°C", title: "Занижение температуры, означающее риск подмораживания",
+                            source: проектное решение}
+
+  # --- Потери массы ---
+  massloss.min_coverage: {value: 0.5, title: "Наименьшая доля достоверных данных для расчёта потерь",
+                          source: "ТЗ, п. 4.2.2; проектное решение"}
+  massloss.k_t_default: {value: 42, unit: "нг/(кг·с·Па)", title: "Коэффициент транспирации яблок (средний; разброс по литературе 16–100)",
+                         source: "Sastry, Baird, Buffington, 1978 (ASHRAE Trans. 84(1)), по табл. 2 в Becker, Fricke «Transpiration and Respiration of Fruits and Vegetables»; 42 мг/(кг·с·МПа) = 42 нг/(кг·с·Па)"}
+  massloss.a_w_default: {value: 0.98, title: "Понижение давления пара над поверхностью плода (VPL)",
+                         source: "Chau и др., 1987 (ASHRAE 370-RP), по табл. 1 в Becker, Fricke «Transpiration and Respiration of Fruits and Vegetables»"}
+  massloss.rgs_norm_factor: {value: 0.85, title: "Множитель к нормам убыли для камер с регулируемой газовой средой",
+                             source: "Приказ Минпромторга России от 01.03.2013 № 252, примечание", verified: false}
+  massloss.climate_group: {value: 1, title: "Климатическая группа объекта для норм убыли (1 или 2): определить по региону по приложению к приказу № 252",
+                           source: "Приказ Минпромторга России № 252; значение по умолчанию — проектное допущение", verified: false}
+
+  # --- Очерёдность реализации партий ---
+  ranking.w_expired: {value: 100, title: "Балл за истёкший срок хранения", source: проектное решение}
+  ranking.w_shelf_soon: {value: 40, title: "Балл за близкое окончание срока хранения", source: проектное решение}
+  ranking.shelf_soon_days: {value: 30, unit: сут, title: "Срок хранения считается близким к окончанию",
+                            source: проектное решение}
+  ranking.w_shelf: {value: 20, title: "Балл за полностью использованный срок хранения (пропорционально доле)",
+                    source: проектное решение}
+  ranking.w_excess: {value: 15, title: "Балл за каждый процентный пункт убыли сверх нормы", source: проектное решение}
+  ranking.w_rate: {value: 10, title: "Балл за ускоренную убыль массы", source: проектное решение}
+  ranking.rate_ratio: {value: 1.5, title: "Убыль считается ускоренной при таком отношении к норме",
+                       source: проектное решение}
+  ranking.w_violation: {value: 2, title: "Балл за каждый процент времени вне режима (не более 30 %)",
+                        source: проектное решение}
+  ranking.w_failure: {value: 15, title: "Балл за отказ охлаждения за последние 30 суток", source: проектное решение}
+  ranking.w_noncompliant: {value: 10, title: "Балл за заключение о несоответствии режима", source: проектное решение}
+  ranking.w_warm_now: {value: 10, title: "Балл за текущую температуру выше допустимой", source: проектное решение}
+  ranking.w_hot_spot: {value: 15, title: "Балл за очаг нагрева в камере партии", source: проектное решение}
+  ranking.w_condensation: {value: 5, title: "Балл за конденсацию влаги на плодах", source: проектное решение}
+
+  # --- Проветривание ---
+  ventilation.dew_margin: {value: 0.5, unit: "°C", title: "Запас между температурой поверхности плодов и точкой росы наружного воздуха",
+                           source: "ГОСТ 27819-88, п. 4.7 (по аналогии); проектное решение", verified: false}
+  ventilation.warm_forbid_delta: {value: 8, unit: "°C", title: "Наружный воздух теплее верхней границы режима на столько — проветривание недопустимо",
+                                  source: проектное решение}
+  ventilation.warm_limit_delta: {value: 3, unit: "°C", title: "Наружный воздух теплее верхней границы режима на столько — проветривание ограничено",
+                                 source: проектное решение}
+  ventilation.cold_forbid_delta: {value: 15, unit: "°C", title: "Наружный воздух холоднее нижней границы режима на столько — проветривание недопустимо",
+                                  source: проектное решение}
+  ventilation.cold_limit_delta: {value: 6, unit: "°C", title: "Наружный воздух холоднее нижней границы режима на столько — проветривание ограничено",
+                                 source: проектное решение}
+  ventilation.rh_after_min: {value: 75, unit: "%", title: "Наименьшая влажность наружного воздуха после доведения до температуры камеры",
+                             source: проектное решение}
+  ventilation.daily_volumes: {value: "1–3", title: "Количество наружного воздуха в сутки (объёмов камеры)",
+                              source: "ГОСТ 27819-88, п. 4.6", verified: false}
+
+  # --- Тревоги ---
+  alarm.no_data_minutes: {value: 30, unit: мин, title: "Нет данных дольше этого времени — предупреждение",
+                          source: проектное решение}
+  alarm.no_data_critical_minutes: {value: 180, unit: мин, title: "Нет данных дольше этого времени — авария",
+                                   source: проектное решение}
+  alarm.t_minutes: {value: 60, unit: мин, title: "Температура вне режима дольше этого времени — тревога",
+                    source: проектное решение}
+  alarm.t_critical_delta: {value: 2, unit: "°C", title: "Превышение температуры для аварийной тревоги",
+                           source: проектное решение}
+  alarm.rh_minutes: {value: 240, unit: мин, title: "Влажность ниже нормы дольше этого времени — тревога",
+                     source: проектное решение}
+  alarm.condensation_minutes: {value: 30, unit: мин, title: "Конденсация на плодах дольше этого времени — тревога",
+                               source: проектное решение}
+
+# Культуры: свойства, общие для всех сортов.
+#  k_t — коэффициент транспирации, нг/(кг·с·Па) = мг/(кг·с·МПа): средние экспериментальные значения из сводки
+#        Sastry et al. (1978), приведённые в табл. 2 статьи Becker, Fricke «Transpiration and Respiration of Fruits
+#        and Vegetables»; где экспериментальных данных нет — расчётное среднее модели из той же таблицы (помечено).
+#  a_w — понижение давления пара (VPL); respiration_f/g — корреляция выделения CO2 от температуры:
+#        обе — табл. 1 той же статьи (Chau et al. 1987; Gan, Woods 1989; USDA 1986).
+#  freezing_point, chilling_below, этилен — справочник USDA Agriculture Handbook 66 (2016), главы по культурам.
+#  storage_groups — группы совместимости при хранении (Kitinoja, Kader. Small-Scale Postharvest Handling Practices,
+#        UC Davis, 2015, гл. 7, по McGregor 1989): 1 — 0–2 °C, 90–95 %, многие выделяют этилен; 2 — 0–2 °C,
+#        95–100 %, многие чувствительны к этилену; 3 — 0–2 °C, 65–75 %, влага вредна; 4 — 4,5 °C, 90–95 %;
+#        5 — 10 °C, 85–90 %; 6 — 13–15 °C, 85–90 %; 7 — 18–21 °C, 85–90 %. Вместе хранят культуры одной группы,
+#        не смешивая выделяющие этилен с чувствительными к нему.
+#  staple — основные культуры длительного (зимнего) хранения: на них приходится основной объём хранения.
+crops:
+  - {code: apple, name: Яблоки, kind: fruit, a_w: 0.98, respiration_f: 5.687e-4, respiration_g: 2.598,
+     freezing_point: -1.5, ethylene_production: high, ethylene_sensitive: true,
+     notes: "Выделяют много этилена — нельзя хранить рядом с этиленочувствительными овощами (морковь, капуста, огурцы).",
+     storage_groups: [1], staple: true,
+     source: "k_t — параметр massloss.k_t_default; VPL, дыхание — Becker, Fricke, табл. 1; USDA AH-66, глава Apple",
+     verified: false}
+  - {code: pear, name: Груши, kind: fruit, k_t: 69, a_w: 0.98, respiration_f: 6.361e-5, respiration_g: 3.204,
+     ethylene_production: high, ethylene_sensitive: true,
+     notes: "Очень чувствительны к температуре: при −1 °C хранятся на 35–40 % дольше, чем при 0 °C; промежуточные 2,5–10 °C вредны для части сортов.",
+     storage_groups: [1], staple: true,
+     source: "k_t (среднее 69, разброс 10–144), VPL, дыхание — Becker, Fricke, табл. 1–2; USDA AH-66, глава Pear"}
+  - {code: plum, name: Сливы, kind: fruit, k_t: 136, a_w: 0.98, respiration_f: 8.608e-5, respiration_g: 2.972,
+     freezing_point: -1.0, ethylene_production: varies, ethylene_sensitive: true,
+     notes: "Большинство сортов страдает от холодовой порчи при 5 °C — эту температуру держать нельзя. Режим USDA дан для японских слив (Prunus salicina).",
+     storage_groups: [1], 
+     source: "k_t (среднее 136, разброс 110–221), VPL, дыхание — Becker, Fricke, табл. 1–2; USDA AH-66, глава Plum (точка замерзания −2…−1 °C)"}
+  - {code: grape, name: Виноград столовый, kind: fruit, k_t: 123, a_w: 0.98, respiration_f: 7.056e-5, respiration_g: 3.033,
+     freezing_point: -2.0, ethylene_production: very_low, ethylene_sensitive: false,
+     notes: "Расчёт по транспирации при режиме −0,5 °C и 92,5 % вдвое выше нормы убыли — коэффициент, видимо, завышен для современных сортов; уточнять по взвешиваниям. Не чувствителен к холоду. Гребни теряют воду быстрее ягод и замерзают раньше (−2 °C против −3 °C у ягод); обязательна защита от серой гнили.",
+     storage_groups: [1, 2], 
+     source: "k_t (среднее 123, разброс 21–254), VPL, дыхание — Becker, Fricke, табл. 1–2; USDA AH-66, глава Grape"}
+  - {code: cherry, name: Черешня, kind: fruit, ethylene_production: very_low, ethylene_sensitive: true,
+     notes: "Не чувствительна к холоду; храните как можно холоднее без замерзания. Коэффициента транспирации в источниках нет.",
+     storage_groups: [1, 2], 
+     source: "USDA AH-66, глава Cherry, Sweet"}
+  - {code: strawberry, name: Земляника садовая (клубника), kind: fruit, k_t: 2420, a_w: 0.99, respiration_f: 3.668e-4,
+     respiration_g: 3.033, ethylene_production: very_low, ethylene_sensitive: false,
+     notes: "Хранится до 7 суток при 0 °C. k_t — расчётное среднее модели (экспериментальных данных в сводке нет).",
+     storage_groups: [1, 2], 
+     source: "Becker, Fricke, табл. 1–2; USDA AH-66, глава Strawberry", verified: false}
+  - {code: potato, name: Картофель продовольственный, kind: vegetable, k_t: 44, a_w: 0.98, respiration_f: 0.01709,
+     respiration_g: 1.769, freezing_point: -1.0, chilling_below: 3.0, ethylene_production: very_low, ethylene_sensitive: false,
+     notes: "Ниже 3–4 °C в клубнях накапливаются сахара (темнеют при жарке), при 1–2 °C — внутреннее побурение; для переработки на фри — 10–15 °C.",
+     extra_loss_pct_month: 0.53,
+     extra_loss_note: "оценка: 0,66 (норма ноябрь–август, 1-я группа) − 0,13 (транспирация при 8,5 °C и 97 %)",
+     storage_groups: [5], staple: true,
+     source: "k_t (среднее 44, разброс 2–171), VPL, дыхание — Becker, Fricke, табл. 1–2; USDA AH-66, глава Potato"}
+  - {code: carrot, name: Морковь (без ботвы), kind: vegetable, k_t: 1207, a_w: 0.99, respiration_f: 0.05002, respiration_g: 1.793,
+     freezing_point: -1.2, ethylene_production: very_low, ethylene_sensitive: true,
+     notes: "Теряет воду намного быстрее яблок — нужна влажность 98–100 %. От этилена горчает: не хранить вместе с яблоками и грушами. k_t в литературе разбросан в 30 раз (106–3250): при влажности ниже 98 % расчёт завышен (при 92 % — около 14 %/мес, тогда как на практике морковь при 90–95 % хранят 5–6 мес.) — без взвешиваний не доверять.",
+     verified: false,
+     extra_loss_pct_month: 0.89,
+     extra_loss_note: "оценка: 0,89 (норма ноябрь–июнь) − 0 (при 99 % транспирация почти нулевая)",
+     storage_groups: [2], staple: true,
+     source: "k_t (среднее 1207, разброс 106–3250), VPL, дыхание — Becker, Fricke, табл. 1–2; USDA AH-66, глава Carrot"}
+  - {code: onion, name: Лук репчатый, kind: vegetable, k_t: 60, a_w: 0.98, respiration_f: 3.668e-4, respiration_g: 2.538,
+     freezing_point: -1.0, ethylene_production: very_low, ethylene_sensitive: false,
+     notes: "Хранится сухим: высокая влажность вызывает рост корней и гниль, конденсат недопустим. Расчёт по транспирации при 70 % втрое выше нормы убыли: сухие чешуи сильно снижают испарение, а коэффициент из литературы получен в других условиях — уточнять по взвешиваниям.",
+     storage_groups: [3], staple: true,
+     source: "k_t (среднее 60, разброс 13–123), VPL, дыхание — Becker, Fricke, табл. 1–2; USDA AH-66, глава Onion"}
+  - {code: cabbage, name: Капуста белокочанная поздняя, kind: vegetable, k_t: 223, a_w: 0.99, respiration_f: 6.080e-4,
+     respiration_g: 2.618, freezing_point: -1.0, ethylene_production: very_low, ethylene_sensitive: true,
+     notes: "При −1 °C возможно подмерзание, при 1 °C ускоряется старение. От этилена желтеет и теряет листья.",
+     extra_loss_pct_month: 1.31,
+     extra_loss_note: "оценка: 1,31 (норма ноябрь–июнь) − 0 (при 99 % транспирация почти нулевая); в норму входят зачистка и подгнивание",
+     storage_groups: [2], staple: true,
+     source: "k_t (среднее 223, разброс 40–667), VPL, дыхание — Becker, Fricke, табл. 1–2; USDA AH-66, глава Cabbage"}
+  - {code: beet, name: Свёкла столовая (без ботвы), kind: vegetable, k_t: 284, a_w: 0.96, respiration_f: 8.591e-3,
+     respiration_g: 1.888, ethylene_production: very_low, ethylene_sensitive: false,
+     notes: "k_t, VPL и дыхание взяты по сахарной свёкле (для столовой в источнике данных нет); k_t — расчётное среднее модели.",
+     extra_loss_pct_month: 0.74,
+     extra_loss_note: "оценка: 0,74 (норма ноябрь–июнь) − 0 (при 98 % транспирация почти нулевая)",
+     storage_groups: [1, 2], staple: true,
+     source: "Becker, Fricke, табл. 1–2 (Sugar Beets); USDA AH-66, глава Beet", verified: false}
+  - {code: garlic, name: Чеснок, kind: vegetable, freezing_point: -1.0, ethylene_production: very_low, ethylene_sensitive: false,
+     notes: "Хранится сухим (60–70 %). −1 °C — чуть выше точки замерзания. Коэффициента транспирации в источниках нет.",
+     storage_groups: [3], staple: true,
+     source: "USDA AH-66, глава Garlic"}
+  - {code: tomato, name: Томаты (зрелые зелёные), kind: vegetable, k_t: 140, a_w: 0.99, respiration_f: 2.007e-4,
+     respiration_g: 2.835, chilling_below: 12.5, ethylene_production: high, ethylene_sensitive: true,
+     notes: "Холодочувствительны: ниже 13 °C, особенно в зрелой зелёной стадии, — порча от холода и задержка созревания.",
+     storage_groups: [7], 
+     source: "k_t (среднее 140, разброс 71–365), VPL, дыхание — Becker, Fricke, табл. 1–2; USDA AH-66, глава Tomato"}
+  - {code: cucumber, name: Огурцы, kind: vegetable, chilling_below: 10.0, ethylene_production: low, ethylene_sensitive: true,
+     notes: "Ниже 10 °C — порча от холода уже через 2–3 суток; при 15 °C быстро желтеют. Очень чувствительны к этилену. Коэффициента транспирации в источниках нет.",
+     storage_groups: [5], 
+     source: "USDA AH-66, глава Cucumber"}
+  - {code: pepper, name: Перец сладкий, kind: vegetable, k_t: 292, a_w: 0.99, respiration_f: 3.510e-4, respiration_g: 2.741,
+     chilling_below: 7.0, ethylene_production: very_low, ethylene_sensitive: false,
+     notes: "Ниже 7 °C — порча от холода, выше 13 °C — ускоренное созревание и гниль. k_t — расчётное среднее модели (экспериментальных данных в сводке нет).",
+     storage_groups: [5], 
+     source: "Becker, Fricke, табл. 1–2 (Green Peppers); USDA AH-66, глава Pepper", verified: false}
+
+# Сорта и нормативы режима: ГОСТ 27819-88 «Яблоки свежие. Хранение в холодильных камерах», табл. 1
+# (температура воздуха, °C; срок хранения, мес.), влажность 90–95 % — п. 4.3. Группа (autumn/winter)
+# для выбора норм убыли назначена по сроку хранения: до 3 мес. — осенние, от 4 мес. — зимние
+# (проектное допущение). Коэффициенты транспирации — ASHRAE, прочие сорта берут среднее значение.
+varieties:
+  - {code: antonovka, name: Антоновка обыкновенная, t_min: 2, t_max: 4, shelf_life_months: 2, group: autumn, verified: false}
+  - {code: bessemyanka, name: Бессемянка мичуринская, t_min: -2, t_max: 1, shelf_life_months: 2, group: autumn, verified: false}
+  - {code: korichnoe_novoe, name: Коричное новое, t_min: -1, t_max: 1, shelf_life_months: 2, group: autumn, verified: false}
+  - {code: korichnoe_polosatoe, name: Коричное полосатое, t_min: -1, t_max: 1, shelf_life_months: 2, group: autumn, verified: false}
+  - {code: melba, name: Мелба, t_min: -1, t_max: 1, shelf_life_months: 2, group: autumn, verified: false}
+  - {code: osennee_polosatoe, name: Осеннее полосатое, t_min: 0, t_max: 1, shelf_life_months: 2, group: autumn, verified: false}
+  - {code: aport, name: Апорт, t_min: -1, t_max: 0, shelf_life_months: 3, group: autumn, verified: false}
+  - {code: pobeditel, name: Победитель, t_min: 2, t_max: 4, shelf_life_months: 3, group: autumn, verified: false}
+  - {code: slava_peremozhtsam, name: Слава переможцам, t_min: -1, t_max: 0, shelf_life_months: 3, group: autumn, verified: false}
+  - {code: zhigulevskoe, name: Жигулёвское, t_min: -1, t_max: 1, shelf_life_months: 4, group: winter, verified: false}
+  - {code: cortland, name: Кортланд, t_min: 1, t_max: 2, shelf_life_months: 4, group: winter, verified: false}
+  - {code: mcintosh, name: Мекинтош, t_min: -1, t_max: 1, shelf_life_months: 4, group: winter, verified: false}
+  - {code: oranzhevoe, name: Оранжевое, t_min: -1, t_max: 1, shelf_life_months: 4, group: winter, verified: false}
+  - {code: parmen_zimniy, name: Пармен зимний золотой, t_min: 2, t_max: 3, shelf_life_months: 4, group: winter, verified: false}
+  - {code: wealthy, name: Уэлси, t_min: -1, t_max: 0, shelf_life_months: 4, group: winter, verified: false}
+  - {code: wagener, name: Вагнера призовое, t_min: 1, t_max: 1, shelf_life_months: 5, group: winter, verified: false,
+     source: "в доступной копии стандарта указано +1…+1 — сверить"}
+  - {code: delicious, name: "Делишес, Ред Делишес", t_min: -1, t_max: 0, shelf_life_months: 5, group: winter, verified: false}
+  - {code: calville_snezhny, name: Кальвиль снежный, t_min: -1, t_max: 1, shelf_life_months: 5, group: winter, verified: false}
+  - {code: pepin_londonskiy, name: Пепин лондонский, t_min: -1, t_max: 0, shelf_life_months: 5, group: winter, verified: false}
+  - {code: pepin_shafranny, name: Пепин шафранный, t_min: -1, t_max: 0, shelf_life_months: 5, group: winter, verified: false}
+  - {code: renet_simirenko, name: Ренет Симиренко, t_min: 1, t_max: 2, shelf_life_months: 5, group: winter, verified: false}
+  - {code: rozmarin_bely, name: Розмарин белый, t_min: -1, t_max: 0, shelf_life_months: 5, group: winter, verified: false}
+  - {code: banan_zimniy, name: Банан зимний, t_min: -1, t_max: 3, shelf_life_months: 6, group: winter, verified: false}
+  - {code: bogatyr, name: Богатырь, t_min: 0, t_max: 2, shelf_life_months: 6, group: winter, verified: false}
+  - {code: boiken, name: Бойкен, t_min: -1, t_max: 0, shelf_life_months: 6, group: winter, verified: false}
+  - {code: golden_delicious, name: Голден Делишес, t_min: -1, t_max: 0, shelf_life_months: 6, group: winter, k_t: 58,
+     verified: false}
+  - code: jonathan
+    name: "Джонатан, Джонаред"
+    t_min: 0
+    t_max: 2
+    shelf_life_months: 6
+    group: winter
+    k_t: 35
+    verified: false
+    source: "ГОСТ 27819-88, п. 4.1: первый месяц 2–4 °C, второй 1–3 °C, далее 0–2 °C"
+    stages:
+      - {until_day: 30, t_min: 2, t_max: 4}
+      - {until_day: 60, t_min: 1, t_max: 3}
+  - {code: zailiyskoe, name: Заилийское, t_min: -1, t_max: 0, shelf_life_months: 6, group: winter, verified: false}
+  - {code: zarya_alatau, name: Заря Алатау, t_min: -1, t_max: 0, shelf_life_months: 6, group: winter, verified: false}
+  - {code: kandil_sinap, name: Кандиль синап, t_min: -1, t_max: 0, shelf_life_months: 6, group: winter, verified: false}
+  - {code: lobo, name: Лобо, t_min: 0, t_max: 1, shelf_life_months: 6, group: winter, verified: false}
+  - {code: renet_burhardta, name: Ренет Бурхардта, t_min: -1, t_max: 0, shelf_life_months: 6, group: winter, verified: false}
+  - {code: renet_chernenko, name: Ренет Черненко, t_min: -1, t_max: 1, shelf_life_months: 6, group: winter, verified: false}
+  - {code: severny_sinap, name: Северный синап, t_min: -1, t_max: 1, shelf_life_months: 6, group: winter, verified: false}
+  - {code: starking, name: Старкинг, t_min: -1, t_max: 0, shelf_life_months: 6, group: winter, verified: false}
+  - {code: idared, name: Айдаред, t_min: 2, t_max: 3, shelf_life_months: 7, group: winter, verified: false}
+  - {code: stark, name: "Старк, Старкримсон", t_min: -1, t_max: 0, shelf_life_months: 7, group: winter, verified: false}
+
+  # Справочный режим. Группа естественной убыли и коэффициент по сорту не заданы.
+  - code: gala
+    name: Гала
+    t_min: -1
+    t_max: 1
+    rh_min: 90
+    rh_max: 95
+    group: null
+    standard: справочному режиму UC Davis для сорта Гала
+    source: https://postharvest.ucdavis.edu/produce-facts-sheets/apple-gala
+
+  # Другие культуры: режим длительного хранения по справочнику USDA Agriculture Handbook 66 (2016) — по одной
+  # записи на культуру (без деления на сорта). ГОСТ 27819-88 к ним не относится: заключение по ним делается
+  # по справочному режиму. Срок хранения, помеченный verified: false, — оценка по косвенным упоминаниям в главе.
+  - {code: pear, name: Груша (без уточнения сорта), crop: pear, t_min: -1, t_max: 0, rh_min: 90, rh_max: 94,
+     shelf_life_months: 4, verified: false,
+     source: "USDA AH-66, глава Pear: −1 °C, 90–94 %; срок — оценка по упоминаниям 3–5 мес. хранения в воздухе (сорт d'Anjou)"}
+  - {code: plum, name: Слива (без уточнения сорта), crop: plum, t_min: -1, t_max: 0, rh_min: 90, rh_max: 95,
+     shelf_life_months: 1, source: "USDA AH-66, глава Plum: −1,1…0 °C, 90–95 %; более 5 недель у ряда сортов при 0 °C"}
+  - {code: grape, name: Виноград столовый, crop: grape, t_min: -1, t_max: 0, rh_min: 90, rh_max: 95,
+     shelf_life_months: 2, verified: false,
+     source: "USDA AH-66, глава Grape: −1…0 °C, 90–95 %; срок — оценка (в главе нет общей цифры, зависит от сорта)"}
+  - {code: cherry, name: Черешня, crop: cherry, t_min: -1, t_max: 0, rh_min: 95, rh_max: 100, shelf_life_months: 0.5,
+     source: "USDA AH-66, глава Cherry, Sweet: −1…0 °C, более 95 %, 2–4 недели"}
+  - {code: strawberry, name: Земляника садовая, crop: strawberry, t_min: 0, t_max: 0, rh_min: 90, rh_max: 95,
+     shelf_life_months: 0.25, source: "USDA AH-66, глава Strawberry: 0 °C, 90–95 %, до 7 суток"}
+  - {code: potato, name: Картофель продовольственный, crop: potato, t_min: 7, t_max: 10, rh_min: 95, rh_max: 99,
+     shelf_life_months: 6, verified: false,
+     source: "USDA AH-66, глава Potato: для свежего потребления 7–10 °C, 95–99 %; срок 2–12 мес. в зависимости от сорта и условий (6 — середина). Российская практика для продовольственного картофеля — ниже (обычно 2–4 °C): сверить с ГОСТ на хранение картофеля"}
+  - {code: carrot, name: Морковь (без ботвы), crop: carrot, t_min: 0, t_max: 1, rh_min: 98, rh_max: 100, shelf_life_months: 7,
+     source: "USDA AH-66, глава Carrot: 0–1 °C, 98–100 %, 7–9 мес. при 0 °C"}
+  - {code: onion, name: Лук репчатый острый, crop: onion, t_min: -1, t_max: 0, rh_min: 65, rh_max: 75, shelf_life_months: 6,
+     source: "USDA AH-66, глава Onion: 0 °C, 65–75 %, 6–9 мес.; в Европе рекомендуют −1…−2 °C"}
+  - {code: cabbage, name: Капуста белокочанная поздняя, crop: cabbage, t_min: 0, t_max: 0, rh_min: 98, rh_max: 100,
+     shelf_life_months: 5, verified: false,
+     source: "USDA AH-66, глава Cabbage: 0 °C, 98–100 %; срок зависит от сорта — оценка по упоминанию хранения до 6 мес."}
+  - {code: beet, name: Свёкла столовая (без ботвы), crop: beet, t_min: 1, t_max: 2, rh_min: 97, rh_max: 99, shelf_life_months: 8,
+     source: "USDA AH-66, глава Beet: 1–2 °C, 98 %; в холодильнике 8–10 мес."}
+  - {code: garlic, name: Чеснок, crop: garlic, t_min: -1, t_max: 0, rh_min: 60, rh_max: 70, shelf_life_months: 9,
+     source: "USDA AH-66, глава Garlic: −1…0 °C, 60–70 %, более 9 мес."}
+  - {code: tomato, name: Томаты зрелые зелёные, crop: tomato, t_min: 12.5, t_max: 15, rh_min: 90, rh_max: 95,
+     shelf_life_months: 0.5, verified: false,
+     source: "USDA AH-66, глава Tomato: ниже 13 °C — порча от холода у зрелых зелёных плодов, 90–95 %; верхняя граница и срок — оценка"}
+  - {code: cucumber, name: Огурцы, crop: cucumber, t_min: 10, t_max: 12.5, rh_min: 93, rh_max: 97, shelf_life_months: 0.4,
+     source: "USDA AH-66, глава Cucumber: 10–12,5 °C, 95 %, менее 14 суток"}
+  - {code: pepper, name: Перец сладкий, crop: pepper, t_min: 7, t_max: 10, rh_min: 90, rh_max: 95, shelf_life_months: 0.7,
+     source: "USDA AH-66, глава Pepper: 7 °C (7–10 °C), 90–95 %, 2–3 недели"}
+
+# Нормы естественной убыли при хранении, % за месяц: приказ Минпромторга России от 01.03.2013 № 252
+# (зарегистрирован в Минюсте 05.04.2013 № 27999), раздел XLVIII. Ключ — номер календарного месяца.
+loss_norms:
+  - code: apple_winter_cooled
+    title: Яблоки зимние, хранение с охлаждением
+    crop: apple
+    group: winter
+    cooled: true
+    monthly: {9: 1.0, 10: 0.4, 11: 0.3, 12: 0.3, 1: 0.25, 2: 0.25, 3: 0.3, 4: 0.3, 5: 0.5, 6: 0.5}
+    source: "Приказ Минпромторга России № 252, раздел XLVIII"
+    verified: false
+  - code: apple_autumn_cooled
+    title: Яблоки осенние, хранение с охлаждением
+    crop: apple
+    group: autumn
+    cooled: true
+    monthly: {9: 1.2, 10: 0.8, 11: 0.6, 12: 0.5, 1: 0.5, 2: 0.4}
+    source: "Приказ Минпромторга России № 252, раздел XLVIII"
+    verified: false
+  - code: apple_winter_uncooled
+    title: Яблоки зимние, хранение без охлаждения
+    crop: apple
+    group: winter
+    cooled: false
+    monthly: {9: 1.8, 10: 0.8, 11: 0.6, 12: 0.5, 1: 0.5, 2: 0.5, 3: 0.5}
+    source: "Приказ Минпромторга России № 252, раздел XLVIII"
+    verified: false
+  - code: apple_autumn_uncooled
+    title: Яблоки осенние, хранение без охлаждения
+    crop: apple
+    group: autumn
+    cooled: false
+    monthly: {9: 2.0, 10: 1.2, 11: 1.2, 12: 1.0, 1: 1.0}
+    source: "Приказ Минпромторга России № 252, раздел XLVIII"
+    verified: false
+  - code: pear_cooled
+    title: Груши, хранение с охлаждением
+    crop: pear
+    group: any
+    cooled: true
+    monthly: {9: 1.0, 10: 0.8, 11: 0.6, 12: 0.6, 1: 0.5, 2: 0.4, 3: 0.4, 4: 0.4, 5: 0.5}
+    source: "Приказ Минпромторга России № 252, раздел XLVIII"
+    verified: false
+  - code: pear_uncooled
+    title: Груши, хранение без охлаждения
+    crop: pear
+    group: any
+    cooled: false
+    monthly: {9: 2.0, 10: 1.6, 11: 1.4, 12: 0.7, 1: 0.6, 2: 0.6, 3: 0.6}
+    source: "Приказ Минпромторга России № 252, раздел XLVIII"
+    verified: false
+  # Картофель, овощи, виноград — тот же раздел XLVIII, хранение с искусственным охлаждением. Где нормы первой и
+  # второй климатических групп различаются, заданы обе таблицы (climate_group). Сверено 12.11.2026 по копии
+  # приказа на rulaws.ru (текст извлечён автоматически — перед защитой сверить с официальной публикацией).
+  - {code: potato_cooled_1, title: "Картофель, с охлаждением (1-я климатическая группа)", crop: potato, group: any,
+     cooled: true, climate_group: 1, source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {9: 1.0, 10: 0.6, 11: 0.6, 12: 0.5, 1: 0.5, 2: 0.5, 3: 0.5, 4: 0.8, 5: 0.8, 6: 0.8, 7: 0.8, 8: 0.8}}
+  - {code: potato_cooled_2, title: "Картофель, с охлаждением (2-я климатическая группа)", crop: potato, group: any,
+     cooled: true, climate_group: 2, source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {9: 1.2, 10: 0.7, 11: 0.7, 12: 0.6, 1: 0.6, 2: 0.6, 3: 0.6, 4: 0.8, 5: 0.8, 6: 0.9, 7: 0.9, 8: 0.8}}
+  - {code: beet_cooled, title: "Свёкла (и редька, брюква, хрен, кольраби, пастернак), с охлаждением", crop: beet, group: any,
+     cooled: true, source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {9: 1.5, 10: 0.8, 11: 0.8, 12: 0.7, 1: 0.6, 2: 0.6, 3: 0.6, 4: 0.8, 5: 0.9, 6: 0.9}}
+  - {code: carrot_cooled_1, title: "Морковь (и петрушка, сельдерей, репа), с охлаждением (1-я группа)", crop: carrot,
+     group: any, cooled: true, climate_group: 1, source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {9: 2.2, 10: 1.3, 11: 1.2, 12: 0.8, 1: 0.7, 2: 0.7, 3: 0.7, 4: 1.0, 5: 1.0, 6: 1.0}}
+  - {code: carrot_cooled_2, title: "Морковь (и петрушка, сельдерей, репа), с охлаждением (2-я группа)", crop: carrot,
+     group: any, cooled: true, climate_group: 2, source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {9: 2.2, 10: 1.4, 11: 1.2, 12: 0.8, 1: 0.7, 2: 0.9, 3: 0.9, 4: 1.2, 5: 1.2, 6: 1.2}}
+  - {code: cabbage_cooled_1, title: "Капуста позднеспелая, с охлаждением (1-я группа)", crop: cabbage, group: any,
+     cooled: true, climate_group: 1, source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {10: 2.3, 11: 1.3, 12: 1.0, 1: 1.0, 2: 1.0, 3: 1.3, 4: 1.3, 5: 1.8, 6: 1.8}}
+  - {code: cabbage_cooled_2, title: "Капуста позднеспелая, с охлаждением (2-я группа)", crop: cabbage, group: any,
+     cooled: true, climate_group: 2, source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {10: 2.6, 11: 1.6, 12: 1.2, 1: 1.0, 2: 1.0, 3: 1.3, 4: 1.3, 5: 1.8, 6: 1.8}}
+  - {code: onion_cooled, title: "Лук репчатый, с охлаждением", crop: onion, group: any, cooled: true,
+     source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {9: 0.8, 10: 0.7, 11: 0.6, 12: 0.5, 1: 0.5, 2: 0.5, 3: 0.6, 4: 0.8, 5: 1.1, 6: 1.2, 7: 1.5, 8: 1.5}}
+  - {code: garlic_cooled, title: "Чеснок, с охлаждением", crop: garlic, group: any, cooled: true,
+     source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {9: 1.6, 10: 1.0, 11: 0.9, 12: 0.9, 1: 0.9, 2: 0.9, 3: 0.9, 4: 0.9, 5: 1.5, 6: 1.5, 7: 1.5, 8: 1.7}}
+  - {code: grape_cooled, title: "Виноград, с охлаждением", crop: grape, group: any, cooled: true,
+     source: "Приказ № 252, раздел XLVIII", verified: false,
+     monthly: {9: 0.8, 10: 0.7, 11: 0.7, 12: 0.6, 1: 0.4, 2: 0.4, 3: 0.4}}
+
+rules:
+  # ======================= Заключение о соответствии режима ГОСТ 27819-88 =======================
+  - id: C01
+    group: conclusion
+    priority: 200
+    title: Недостаточно достоверных данных
+    source: "ТЗ, п. 4.2.2"
+    when: {fact: coverage, op: "<", param: conclusion.min_coverage}
+    then:
+      - set: {verdict: insufficient}
+      - emit: {kind: conclusion, code: insufficient, level: warning,
+               text: "Заключение о соответствии режима не может быть сделано: достоверными показаниями температуры обеспечено {coverage:.0%} периода."}
+  - id: C10
+    group: conclusion
+    priority: 100
+    title: Температура воздуха выше допустимой
+    source: "ГОСТ 27819-88, табл. 1"
+    when: {all: [{fact: verdict, op: missing}, {fact: t_high_count, op: ">", value: 0}]}
+    then:
+      - set: {has_violation: true}
+      - emit: {kind: finding, code: t_high, level: warning,
+               text: "Температура воздуха превышала верхнюю границу режима {t_max} °C: нарушений — {t_high_count}, суммарно {t_high_hours:.1f} ч, наибольшее превышение {t_high_max:.1f} °C."}
+  - id: C11
+    group: conclusion
+    priority: 99
+    title: Грубое превышение температуры
+    source: проектное решение
+    when: {all: [{fact: verdict, op: missing}, {fact: t_high_max, op: ">", param: conclusion.severe_t_excess}]}
+    then:
+      - set: {severe: true}
+      - emit: {kind: finding, code: t_high_severe, level: critical,
+               text: "Наибольшее превышение температуры {t_high_max:.1f} °C больше допустимых {conclusion.severe_t_excess} °C — нарушение грубое."}
+  - id: C12
+    group: conclusion
+    priority: 98
+    title: Температура воздуха ниже допустимой
+    source: "ГОСТ 27819-88, табл. 1, п. 4.2"
+    when: {all: [{fact: verdict, op: missing}, {fact: t_low_count, op: ">", value: 0}]}
+    then:
+      - set: {has_violation: true}
+      - emit: {kind: finding, code: t_low, level: warning,
+               text: "Температура воздуха опускалась ниже нижней границы режима {t_min} °C: нарушений — {t_low_count}, суммарно {t_low_hours:.1f} ч, наибольшее отклонение {t_low_max:.1f} °C."}
+  - id: C13
+    group: conclusion
+    priority: 97
+    title: Риск подмораживания плодов
+    source: "ГОСТ 27819-88, п. 4.2; проектное решение"
+    when: {all: [{fact: verdict, op: missing}, {fact: t_low_max, op: ">", param: conclusion.severe_t_low}]}
+    then:
+      - set: {severe: true}
+      - emit: {kind: finding, code: t_low_severe, level: critical,
+               text: "Температура была ниже нижней границы на {t_low_max:.1f} °C — возможно подмораживание плодов."}
+  - id: C14
+    group: conclusion
+    priority: 96
+    title: Относительная влажность ниже допустимой
+    source: "ГОСТ 27819-88, п. 4.3"
+    when: {all: [{fact: verdict, op: missing}, {fact: rh_low_count, op: ">", value: 0}]}
+    then:
+      - set: {has_violation: true}
+      - emit: {kind: finding, code: rh_low, level: warning,
+               text: "Влажность воздуха была ниже {rh_min} %: нарушений — {rh_low_count}, суммарно {rh_low_hours:.1f} ч, наибольшее отклонение {rh_low_max:.1f} %. Убыль массы при этом ускоряется."}
+  - id: C15
+    group: conclusion
+    priority: 95
+    title: Относительная влажность выше допустимой
+    source: "ГОСТ 27819-88, пп. 4.3, 4.4"
+    when: {all: [{fact: verdict, op: missing}, {fact: rh_high_count, op: ">", value: 0}]}
+    then:
+      - set: {has_violation: true}
+      - emit: {kind: finding, code: rh_high, level: warning,
+               text: "Влажность воздуха была выше {rh_max} %: нарушений — {rh_high_count}, суммарно {rh_high_hours:.1f} ч. Возможно выпадение влаги на плодах."}
+  - id: C16
+    group: conclusion
+    priority: 94
+    title: Затянутое охлаждение после загрузки
+    source: "ГОСТ 27819-88, п. 4.1"
+    when: {all: [{fact: verdict, op: missing}, {fact: cooldown_hours, op: ">", param: regime.cooldown_hours}]}
+    then:
+      - set: {has_violation: true}
+      - emit: {kind: finding, code: cooldown, level: warning,
+               text: "Температура доведена до режима за {cooldown_hours:.0f} ч после загрузки при допустимых {regime.cooldown_hours} ч."}
+  - id: C17
+    group: conclusion
+    priority: 93
+    title: Колебания температуры больше допустимых
+    source: "ГОСТ 27819-88, п. 4.1"
+    when: {all: [{fact: verdict, op: missing}, {fact: swing_days, op: ">", value: 0}]}
+    then:
+      - set: {has_violation: true}
+      - emit: {kind: finding, code: swing, level: warning,
+               text: "Суточные колебания температуры воздуха превышали {regime.t_swing_max} °C в течение {swing_days} сут (наибольшие — {swing_max:.1f} °C)."}
+  - id: C19
+    group: conclusion
+    priority: 91
+    title: Температура у точки замерзания культуры
+    source: "USDA AH-66: точки замерзания по культурам"
+    when:
+      all:
+        - {fact: verdict, op: missing}
+        - {fact: freezing_point, op: exists}
+        - {fact: t_hour_min, op: "<=", other: freezing_risk_below}
+    then:
+      - set: {has_violation: true, severe: true}
+      - emit: {kind: finding, code: freezing, level: critical,
+               text: "Температура воздуха опускалась до {t_hour_min:.1f} °C при точке замерзания культуры «{crop_name}» {freezing_point:.1f} °C — плоды могли подмёрзнуть."}
+  - id: C19b
+    group: conclusion
+    priority: 90
+    title: Порча от холода у холодочувствительной культуры
+    source: "USDA AH-66: пороги холодовой порчи по культурам"
+    when:
+      all:
+        - {fact: verdict, op: missing}
+        - {fact: chilling_below, op: exists}
+        - {fact: t_hour_min, op: "<", other: chilling_below}
+    then:
+      - set: {has_violation: true, severe: true}
+      - emit: {kind: finding, code: chilling, level: critical,
+               text: "Температура опускалась до {t_hour_min:.1f} °C, ниже порога холодовой порчи культуры «{crop_name}» ({chilling_below:.1f} °C): возможны пятна, размягчение и гниль после выноса из камеры."}
+  - id: C23
+    group: conclusion
+    priority: 89
+    title: Конденсация влаги на плодах
+    source: "физика: точка росы (формула Магнуса); влажная поверхность — условие развития гнилей (USDA AH-66)"
+    when: {all: [{fact: verdict, op: missing}, {fact: condensation_count, op: ">", value: 0}]}
+    then:
+      - set: {has_violation: true}
+      - emit: {kind: finding, code: condensation, level: warning,
+               text: "Температура поверхности плодов опускалась ниже точки росы воздуха — на плодах выпадала влага: участков — {condensation_count}, суммарно {condensation_hours:.1f} ч, точка росы выше температуры плодов до {condensation_max:.1f} °C. Влажная поверхность ускоряет развитие гнилей."}
+  - id: C23b
+    group: conclusion
+    priority: 88
+    title: Причина конденсации
+    source: журнал распознанных событий
+    when: {all: [{fact: condensation_count, op: ">", value: 0}, {fact: condensation_cause, op: exists}]}
+    then:
+      - emit: {kind: finding, code: condensation_cause, level: info,
+               text: "Конденсация чаще всего совпадала с событием «{condensation_cause}»: воздух теплел быстрее плодов. Не допускайте резкого подогрева воздуха и подачи тёплого влажного воздуха."}
+  - id: C24
+    group: conclusion
+    priority: 87
+    title: Очаг нагрева в камере
+    source: "проектное решение: самонагрев продукции от дыхания и гнили (теплота дыхания — Becker, Fricke)"
+    when: {fact: hot_spot_count, op: ">", value: 0}
+    then:
+      - emit: {kind: finding, code: hot_spot, level: warning,
+               text: "Датчик «{hot_spot_sensor}» теплел относительно остальных датчиков камеры до {hot_spot_rise_max:.1f} °C сверх обычного (очагов — {hot_spot_count}, суммарно {hot_spot_hours:.0f} ч; датчики: {hot_spot_sensors}). Возможен очаг гнили или застой воздуха: осмотрите продукцию в этом месте."}
+  - id: C18
+    group: conclusion
+    priority: 92
+    title: Большая доля времени вне режима
+    source: проектное решение
+    when: {all: [{fact: verdict, op: missing}, {fact: violation_share, op: ">", param: conclusion.major_share}]}
+    then:
+      - set: {severe: true}
+      - emit: {kind: finding, code: share, level: critical,
+               text: "Вне режима прошло {violation_share:.1f} % времени хранения — больше допустимых {conclusion.major_share} %."}
+  - id: C20
+    group: conclusion
+    priority: 80
+    title: Причина нарушений — отказ охлаждения
+    source: журнал распознанных событий
+    when: {all: [{fact: has_violation, op: "==", value: true}, {fact: n_cooling_failure, op: ">", value: 0}]}
+    then:
+      - emit: {kind: finding, code: cause_failure, level: info,
+               text: "За период распознано отказов охлаждения: {n_cooling_failure} (суммарно {failure_hours:.1f} ч) — вероятная причина превышения температуры."}
+  - id: C21
+    group: conclusion
+    priority: 79
+    title: Причина нарушений — перерывы электроснабжения
+    source: журнал распознанных событий
+    when: {all: [{fact: has_violation, op: "==", value: true}, {fact: n_power_outage, op: ">", value: 0}]}
+    then:
+      - emit: {kind: finding, code: cause_outage, level: info,
+               text: "За период распознано перерывов электроснабжения: {n_power_outage} (суммарно {outage_hours:.1f} ч)."}
+  - id: C22
+    group: conclusion
+    priority: 78
+    title: Убыль массы выше нормы
+    source: "Приказ Минпромторга России № 252, раздел XLVIII"
+    when: {all: [{fact: verdict, op: missing}, {fact: excess_pct, op: ">", value: 0}]}
+    then:
+      - emit: {kind: finding, code: loss_excess, level: warning,
+               text: "Расчётная убыль массы {loss_pct:.2f} % превышает норму естественной убыли {norm_pct:.2f} % на {excess_pct:.2f} п. п."}
+  - id: C89
+    group: conclusion
+    priority: 11
+    title: Недостаточно показаний влажности для подтверждения режима
+    source: проектное решение
+    when:
+      all:
+        - {fact: verdict, op: missing}
+        - {fact: has_violation, op: missing}
+        - {fact: humidity_coverage, op: "<", param: conclusion.min_coverage}
+    then:
+      - set: {verdict: insufficient}
+      - emit: {kind: conclusion, code: insufficient, level: warning,
+               text: "Недостаточно достоверных показаний влажности. Соблюдение режима по обоим каналам подтвердить нельзя."}
+  - id: C90
+    group: conclusion
+    priority: 10
+    title: Режим соблюдён
+    source: ГОСТ 27819-88
+    when: {all: [{fact: verdict, op: missing}, {fact: has_violation, op: missing}]}
+    then:
+      - set: {verdict: compliant}
+      - emit: {kind: conclusion, code: compliant, level: info,
+               text: "Режим хранения соответствует {standard}: нарушений температуры и влажности за {period_days:.0f} сут не выявлено."}
+  - id: C91
+    group: conclusion
+    priority: 9
+    title: Режим соблюдён с замечаниями
+    source: "ГОСТ 27819-88; проектное решение"
+    when:
+      all:
+        - {fact: verdict, op: missing}
+        - {fact: has_violation, op: "==", value: true}
+        - {fact: severe, op: missing}
+        - {fact: violation_share, op: "<=", param: conclusion.minor_share}
+    then:
+      - set: {verdict: minor}
+      - emit: {kind: conclusion, code: minor, level: warning,
+               text: "Режим хранения в целом соответствует {standard}, но есть замечания: нарушений — {violation_count}, суммарно {violation_hours:.1f} ч ({violation_share:.1f} % времени)."}
+  - id: C92
+    group: conclusion
+    priority: 8
+    title: Режим не соблюдён
+    source: "ГОСТ 27819-88; проектное решение"
+    when:
+      all:
+        - {fact: verdict, op: missing}
+        - {fact: has_violation, op: "==", value: true}
+    then:
+      - set: {verdict: noncompliant}
+      - emit: {kind: conclusion, code: noncompliant, level: critical,
+               text: "Режим хранения не соответствует {standard}: нарушений — {violation_count}, суммарно {violation_hours:.1f} ч ({violation_share:.1f} % времени)."}
+
+  # ======================= Очерёдность реализации партий =======================
+  - id: R10
+    group: ranking
+    priority: 100
+    title: Срок хранения истёк
+    source: "ГОСТ 27819-88, табл. 1"
+    when: {fact: shelf_left_days, op: "<=", value: 0}
+    then:
+      - add: {score: {param: ranking.w_expired}}
+      - emit: {kind: reason, code: expired, level: critical,
+               text: "Предельный срок хранения сорта ({shelf_life_days:.0f} сут) истёк {shelf_over_days:.0f} сут назад."}
+  - id: R11
+    group: ranking
+    priority: 99
+    title: Срок хранения подходит к концу
+    source: "ГОСТ 27819-88, табл. 1"
+    when: {all: [{fact: shelf_left_days, op: ">", value: 0}, {fact: shelf_left_days, op: "<=", param: ranking.shelf_soon_days}]}
+    then:
+      - add: {score: {param: ranking.w_shelf_soon}}
+      - emit: {kind: reason, code: shelf_soon, level: warning,
+               text: "До конца предельного срока хранения осталось {shelf_left_days:.0f} сут."}
+  - id: R12
+    group: ranking
+    priority: 98
+    title: Использованная часть срока хранения
+    source: проектное решение
+    when: {fact: shelf_used_share, op: exists}
+    then:
+      - add: {score: {mul: [{param: ranking.w_shelf}, {clip: [{fact: shelf_used_share}, 0, 1]}]}}
+      - emit: {kind: reason, code: shelf_used, level: info,
+               text: "Использовано {shelf_used_share:.0%} предельного срока хранения."}
+  - id: R20
+    group: ranking
+    priority: 90
+    title: Убыль массы выше нормы
+    source: "Приказ Минпромторга России № 252"
+    when: {fact: excess_pct, op: ">", value: 0}
+    then:
+      - add: {score: {mul: [{param: ranking.w_excess}, {min: [{fact: excess_pct}, 5]}]}}
+      - emit: {kind: reason, code: loss_excess, level: warning,
+               text: "Убыль массы {loss_pct:.2f} % выше нормы {norm_pct:.2f} % на {excess_pct:.2f} п. п."}
+  - id: R21
+    group: ranking
+    priority: 89
+    title: Убыль массы ускорилась
+    source: проектное решение
+    when: {fact: loss_rate_ratio, op: ">", param: ranking.rate_ratio}
+    then:
+      - add: {score: {param: ranking.w_rate}}
+      - emit: {kind: reason, code: loss_rate, level: warning,
+               text: "За последние 30 сут масса убывает в {loss_rate_ratio:.1f} раза быстрее нормы."}
+  - id: R30
+    group: ranking
+    priority: 80
+    title: Нарушения режима хранения
+    source: проектное решение
+    when: {fact: violation_share, op: ">", value: 0}
+    then:
+      - add: {score: {mul: [{param: ranking.w_violation}, {min: [{fact: violation_share}, 30]}]}}
+      - emit: {kind: reason, code: violations, level: warning,
+               text: "Вне режима прошло {violation_share:.1f} % времени хранения."}
+  - id: R31
+    group: ranking
+    priority: 79
+    title: Недавний отказ охлаждения
+    source: проектное решение
+    when: {fact: n_cooling_failure_30d, op: ">", value: 0}
+    then:
+      - add: {score: {param: ranking.w_failure}}
+      - emit: {kind: reason, code: recent_failure, level: warning,
+               text: "За последние 30 сут распознано отказов охлаждения: {n_cooling_failure_30d}."}
+  - id: R32
+    group: ranking
+    priority: 78
+    title: Заключение о несоответствии режима
+    source: проектное решение
+    when: {fact: verdict, op: "==", value: noncompliant}
+    then:
+      - add: {score: {param: ranking.w_noncompliant}}
+      - emit: {kind: reason, code: noncompliant, level: warning,
+               text: "По партии сделано заключение о несоответствии режима хранения {standard}."}
+  - id: R33
+    group: ranking
+    priority: 77
+    title: Очаг нагрева в камере партии
+    source: проектное решение
+    when: {fact: hot_spot_count, op: ">", value: 0}
+    then:
+      - add: {score: {param: ranking.w_hot_spot}}
+      - emit: {kind: reason, code: hot_spot, level: warning,
+               text: "В камере был очаг нагрева (датчики: {hot_spot_sensors}) — возможна гниль, партию лучше реализовать раньше."}
+  - id: R34
+    group: ranking
+    priority: 76
+    title: Конденсация влаги на плодах
+    source: проектное решение
+    when: {fact: condensation_hours, op: ">", value: 0}
+    then:
+      - add: {score: {param: ranking.w_condensation}}
+      - emit: {kind: reason, code: condensation, level: warning,
+               text: "На плодах выпадала влага ({condensation_hours:.1f} ч) — повышен риск гнилей."}
+  - id: R40
+    group: ranking
+    priority: 70
+    title: Сейчас температура выше допустимой
+    source: проектное решение
+    when: {fact: t_excess_now, op: ">", param: regime.t_tolerance}
+    then:
+      - add: {score: {param: ranking.w_warm_now}}
+      - emit: {kind: reason, code: warm_now, level: warning,
+               text: "Текущая температура воздуха выше верхней границы режима на {t_excess_now:.1f} °C."}
+
+  # ======================= Допустимость проветривания наружным воздухом =======================
+  - id: V10
+    group: ventilation
+    priority: 100
+    title: Опасность конденсации влаги на плодах
+    source: "ГОСТ 27819-88, п. 4.7 (по аналогии)"
+    when: {fact: dew_gap, op: "<", param: ventilation.dew_margin}
+    then:
+      - set: {status: forbidden}
+      - emit: {kind: reason, code: condensation, level: critical,
+               text: "Точка росы наружного воздуха {dew_out:.1f} °C близка к температуре поверхности плодов {t_surface:.1f} °C или выше неё — на плодах выпадет влага."}
+  - id: V11
+    group: ventilation
+    priority: 99
+    title: Наружный воздух слишком тёплый
+    source: проектное решение
+    when: {fact: warm_delta, op: ">", param: ventilation.warm_forbid_delta}
+    then:
+      - set: {status: forbidden}
+      - emit: {kind: reason, code: too_warm, level: critical,
+               text: "Наружный воздух ({t_out:.1f} °C) теплее верхней границы режима на {warm_delta:.1f} °C."}
+  - id: V12
+    group: ventilation
+    priority: 98
+    title: Наружный воздух слишком холодный
+    source: проектное решение
+    when: {fact: cold_delta, op: ">", param: ventilation.cold_forbid_delta}
+    then:
+      - set: {status: forbidden}
+      - emit: {kind: reason, code: too_cold, level: critical,
+               text: "Наружный воздух ({t_out:.1f} °C) холоднее нижней границы режима на {cold_delta:.1f} °C — риск подмораживания плодов у приточного отверстия."}
+  - id: V20
+    group: ventilation
+    priority: 60
+    title: Тёплый наружный воздух — проветривание ограничено
+    source: проектное решение
+    when: {all: [{fact: status, op: missing}, {fact: warm_delta, op: ">", param: ventilation.warm_limit_delta}]}
+    then:
+      - set: {status: limited}
+      - emit: {kind: reason, code: warm, level: warning,
+               text: "Наружный воздух ({t_out:.1f} °C) теплее режима на {warm_delta:.1f} °C: проветривать коротко, не допуская роста температуры."}
+  - id: V21
+    group: ventilation
+    priority: 59
+    title: Холодный наружный воздух — проветривание ограничено
+    source: проектное решение
+    when: {all: [{fact: status, op: missing}, {fact: cold_delta, op: ">", param: ventilation.cold_limit_delta}]}
+    then:
+      - set: {status: limited}
+      - emit: {kind: reason, code: cold, level: warning,
+               text: "Наружный воздух ({t_out:.1f} °C) холоднее режима на {cold_delta:.1f} °C: проветривать коротко, следить за температурой у притока."}
+  - id: V22
+    group: ventilation
+    priority: 58
+    title: Сухой наружный воздух — проветривание ограничено
+    source: проектное решение
+    when: {all: [{fact: status, op: missing}, {fact: rh_after, op: "<", param: ventilation.rh_after_min}]}
+    then:
+      - set: {status: limited}
+      - emit: {kind: reason, code: dry, level: warning,
+               text: "В камере наружный воздух будет иметь влажность около {rh_after:.0f} % — ниже {ventilation.rh_after_min} %: длительное проветривание усилит убыль массы."}
+  - id: V90
+    group: ventilation
+    priority: 10
+    title: Проветривание допустимо
+    source: "ГОСТ 27819-88, п. 4.6"
+    when: {fact: status, op: missing}
+    then:
+      - set: {status: allowed}
+      - emit: {kind: reason, code: ok, level: info,
+               text: "Наружный воздух ({t_out:.1f} °C, точка росы {dew_out:.1f} °C) не вызовет конденсации и не выведет режим за допустимые границы."}
+
+  # ======================= Тревоги =======================
+  - id: A10
+    group: alarm
+    priority: 100
+    title: Нет данных от камеры
+    source: "ТЗ, пп. 4.1.1.1, 4.2.4"
+    when: {all: [{fact: minutes_since_last, op: ">", param: alarm.no_data_minutes},
+                 {fact: minutes_since_last, op: "<=", param: alarm.no_data_critical_minutes}]}
+    then:
+      - emit: {kind: alarm, code: no_data, level: warning,
+               text: "Нет данных от камеры {minutes_since_last:.0f} мин."}
+  - id: A11
+    group: alarm
+    priority: 99
+    title: Данных от камеры нет длительное время
+    source: "ТЗ, пп. 4.1.1.1, 4.2.4"
+    when: {fact: minutes_since_last, op: ">", param: alarm.no_data_critical_minutes}
+    then:
+      - emit: {kind: alarm, code: no_data, level: critical,
+               text: "Нет данных от камеры {minutes_since_last:.0f} мин — проверьте электроснабжение и связь."}
+  - id: A20
+    group: alarm
+    priority: 90
+    title: Температура выше допустимой
+    source: "ГОСТ 27819-88, табл. 1"
+    when: {all: [{fact: t_over_minutes, op: ">=", param: alarm.t_minutes},
+                 {fact: t_excess_now, op: "<", param: alarm.t_critical_delta}]}
+    then:
+      - emit: {kind: alarm, code: t_high, level: warning,
+               text: "Температура воздуха {t_now:.1f} °C выше допустимой {t_max} °C уже {t_over_minutes:.0f} мин."}
+  - id: A21
+    group: alarm
+    priority: 89
+    title: Температура намного выше допустимой
+    source: "ГОСТ 27819-88, табл. 1; проектное решение"
+    when: {all: [{fact: t_over_minutes, op: ">=", param: alarm.t_minutes},
+                 {fact: t_excess_now, op: ">=", param: alarm.t_critical_delta}]}
+    then:
+      - emit: {kind: alarm, code: t_high, level: critical,
+               text: "Температура воздуха {t_now:.1f} °C превышает допустимую {t_max} °C на {t_excess_now:.1f} °C уже {t_over_minutes:.0f} мин."}
+  - id: A22
+    group: alarm
+    priority: 88
+    title: Температура ниже допустимой
+    source: "ГОСТ 27819-88, п. 4.2"
+    when: {fact: t_under_minutes, op: ">=", param: alarm.t_minutes}
+    then:
+      - emit: {kind: alarm, code: t_low, level: critical,
+               text: "Температура воздуха {t_now:.1f} °C ниже допустимой {t_min} °C уже {t_under_minutes:.0f} мин — риск подмораживания."}
+  - id: A30
+    group: alarm
+    priority: 80
+    title: Влажность ниже допустимой
+    source: "ГОСТ 27819-88, п. 4.3"
+    when: {fact: rh_under_minutes, op: ">=", param: alarm.rh_minutes}
+    then:
+      - emit: {kind: alarm, code: rh_low, level: warning,
+               text: "Влажность воздуха {rh_now:.0f} % ниже допустимой {rh_min} % уже {rh_under_minutes:.0f} мин."}
+  - id: A31
+    group: alarm
+    priority: 79
+    title: Конденсация влаги на плодах
+    source: "физика: точка росы (формула Магнуса)"
+    when: {fact: condensation_minutes, op: ">=", param: alarm.condensation_minutes}
+    then:
+      - emit: {kind: alarm, code: condensation, level: warning,
+               text: "Точка росы воздуха {dew_now:.1f} °C выше температуры плодов {t_fruit_now:.1f} °C уже {condensation_minutes:.0f} мин — на плодах выпадает влага. Не подогревайте воздух резко, прекратите подачу тёплого наружного воздуха, усильте циркуляцию."}
+  - id: A32
+    group: alarm
+    priority: 78
+    title: Очаг нагрева
+    source: "проектное решение: самонагрев продукции от дыхания и гнили"
+    when: {all: [{fact: hot_spot_now, op: exists}, {fact: hot_spot_review, op: missing},
+                 {fact: hot_spot_rise_now, op: "<", param: hot_spot.critical_rise}]}
+    then:
+      - emit: {kind: alarm, code: hot_spot, level: warning,
+               text: "Датчик «{hot_spot_now}» теплее обычного относительно остальных на {hot_spot_rise_now:.1f} °C уже {hot_spot_hours_now:.0f} ч — возможен очаг гнили или застой воздуха. Осмотрите продукцию у этого датчика."}
+  - id: A33
+    group: alarm
+    priority: 77
+    title: Сильный очаг нагрева
+    source: проектное решение
+    when: {all: [{fact: hot_spot_now, op: exists}, {fact: hot_spot_review, op: missing},
+                 {fact: hot_spot_rise_now, op: ">=", param: hot_spot.critical_rise}]}
+    then:
+      - emit: {kind: alarm, code: hot_spot, level: critical,
+               text: "Датчик «{hot_spot_now}» теплее обычного относительно остальных на {hot_spot_rise_now:.1f} °C уже {hot_spot_hours_now:.0f} ч — вероятен очаг гнили. Срочно осмотрите продукцию у этого датчика."}
+  - id: A34
+    group: alarm
+    priority: 76
+    title: Возможный очаг нагрева, требует подтверждения
+    source: "проверка на реальной камере (docs/RESULTS.md)"
+    when: {all: [{fact: hot_spot_now, op: exists}, {fact: hot_spot_review, op: exists}]}
+    then:
+      - emit: {kind: alarm, code: hot_spot, level: info,
+               text: "Датчик «{hot_spot_now}» теплее обычного на {hot_spot_rise_now:.1f} °C ({hot_spot_review}) — вероятно, остывают недавно загруженные плоды."}
+  - id: A40
+    group: alarm
+    priority: 70
+    title: Отказ охлаждения
+    source: журнал распознанных событий
+    when: {all: [{fact: active_event, op: "==", value: cooling_failure}, {fact: active_event_review, op: missing}]}
+    then:
+      - emit: {kind: alarm, code: cooling_failure, level: critical,
+               text: "Модель предполагает отказ охлаждения. Продолжительность эпизода — {active_event_hours:.1f} ч."}
+  - id: A41
+    group: alarm
+    priority: 69
+    title: Перерыв электроснабжения
+    source: журнал распознанных событий
+    when: {all: [{fact: active_event, op: "==", value: power_outage}, {fact: active_event_review, op: missing}]}
+    then:
+      - emit: {kind: alarm, code: power_outage, level: critical,
+               text: "Модель предполагает перерыв электроснабжения. Продолжительность эпизода — {active_event_hours:.1f} ч."}
+  - id: A42
+    group: alarm
+    priority: 68
+    title: Возможный отказ, требует подтверждения
+    source: "проверка на реальной камере (docs/RESULTS.md): часть «отказов» на датчиках в контейнерах ложные"
+    when: {all: [{fact: active_event, op: in, value: [cooling_failure, power_outage]},
+                 {fact: active_event_review, op: exists}]}
+    then:
+      - emit: {kind: alarm, code: possible_failure, level: warning,
+               text: "Возможен отказ охлаждения или перерыв электроснабжения (требует подтверждения: {active_event_review}). Проверьте камеру."}
+  - id: A50
+    group: alarm
+    priority: 60
+    title: Неисправность датчика
+    source: "ТЗ, п. 4.1.1.3"
+    when: {fact: stuck_channels, op: ">", value: 0}
+    then:
+      - emit: {kind: alarm, code: sensor, level: warning,
+               text: "Показания датчиков не меняются дольше {quality.stuck_minutes} мин: {stuck_titles}."}

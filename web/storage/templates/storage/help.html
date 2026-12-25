@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Справка · Плодохранилище{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Справка</h1>
+    <p class="page-subtitle">Как загрузить показания, проверить события и получить оценку убыли массы.</p>
+  </div>
+  <div class="page-actions">
+    <a class="button button-secondary" href="{% url 'storage:chamber_list' %}">Открыть камеры</a>
+    <a class="button" href="{% url 'storage:batch_list' %}">Открыть партии</a>
+  </div>
+</header>
+
+<div class="help-layout">
+  <section class="surface help-section" aria-labelledby="help-batch">
+    <h2 class="section-heading" id="help-batch">Как выбрать или создать партию?</h2>
+    <p>Откройте раздел «Партии» и выберите нужную карточку. Для новой партии откройте нужную камеру и нажмите <strong>«Зарегистрировать партию»</strong>.</p>
+    <p>Укажите сорт, дату закладки и начальную массу всей партии. Если будете взвешивать контрольную пробу, заполните её исходную массу в отдельном поле.</p>
+  </section>
+
+  <section class="surface help-section" aria-labelledby="help-upload">
+    <h2 class="section-heading" id="help-upload">Как загрузить измерения и запустить расчёт?</h2>
+    <p>Подготовьте CSV или TXT в UTF-8 с показаниями одного датчика. Для расчёта нужны дата и время, температура воздуха в °C и влажность в %. Пример заголовков столбцов — <code>ts;t_air;rh</code>.</p>
+    <p>В партии нажмите <strong>«Загрузить CSV»</strong>, выберите файл и нажмите «Загрузить». Проверьте отчёт о загрузке, затем выберите <strong>«Рассчитать по измерениям»</strong>. Расчёт использует показания основного датчика за период хранения партии.</p>
+  </section>
+
+  <section class="surface help-section" aria-labelledby="help-events">
+    <h2 class="section-heading" id="help-events">Где смотреть графики и события?</h2>
+    <p>Откройте <strong>«Графики камеры»</strong> из карточки партии. На странице камеры можно выбрать датчик и период.</p>
+    <p>Откройте <strong>«График эпизода»</strong>, чтобы увидеть измерения и выделенный интервал. Если причина неизвестна, отклонение можно найти в разделе «Наблюдения без тревоги». На графике риска конденсации сравните температуру поверхности плодов с точкой росы воздуха.</p>
+  </section>
+
+  <section class="surface help-section" aria-labelledby="help-loss">
+    <h2 class="section-heading" id="help-loss">Что означает оценка убыли массы?</h2>
+    <p>В карточке партии показана расчётная потеря массы от испарения влаги. Запишите повторное взвешивание той же контрольной пробы и пересчитайте партию, чтобы уточнить оценку.</p>
+    <p>Когда расчёт сохранён, нажмите <strong>«Скачать отчёт PDF»</strong> в карточке партии.</p>
+  </section>
+</div>
+{% endblock %}

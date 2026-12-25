@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+datasets/*
+!datasets/README.md
+*.joblib
+.env
+demo/*.csv
+demo/gala/
+review/

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Загрузка измерений · Плодохранилище{% endblock %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'batch-workflow.css' %}">{% endblock %}
+{% block content %}
+<p class="workflow-crumb">
+  {% if return_batch %}<a href="{% url 'storage:batch_detail' return_batch.pk %}">← {{ return_batch.name }}</a>
+  {% else %}<a href="{% url 'storage:chamber_detail' chamber.pk %}{% if sensor %}?sensor={{ sensor.pk }}{% endif %}">← {{ chamber.name }}</a>{% endif %}
+</p>
+<header class="page-header">
+  <div>
+    <h1>Загрузка измерений</h1>
+    <p class="page-subtitle">{{ chamber.name }}{% if return_batch %} · партия «{{ return_batch.name }}»{% endif %}</p>
+  </div>
+  <span class="status-chip status-chip--neutral">CSV и TXT · до 64 МБ</span>
+</header>
+
+{% if report %}
+  <section id="import-report" class="surface" aria-labelledby="report-heading">
+    <div class="section-heading">
+      <div>
+        <h2 id="report-heading">Отчёт о загрузке</h2>
+        <p class="muted">Датчик «{{ sensor.name }}»</p>
+      </div>
+      {% if report.rejected %}<span class="status-chip status-chip--warning">Есть отклонённые строки</span>{% endif %}
+    </div>
+    <dl class="metrics-grid">
+      <div class="metric"><dt class="metric-label">Строк в файле</dt><dd class="metric-value">{{ report.total|floatformat:"0g" }}</dd></div>
+      <div class="metric"><dt class="metric-label">Добавлено</dt><dd class="metric-value">{{ report.inserted|floatformat:"0g" }}</dd></div>
+      <div class="metric"><dt class="metric-label">Уже было в базе</dt><dd class="metric-value">{{ report.already_stored|floatformat:"0g" }}</dd></div>
+      <div class="metric"><dt class="metric-label">Отклонено в файле</dt><dd class="metric-value">{{ report.rejected|floatformat:"0g" }}</dd></div>
+    </dl>
+    {% if not report.inserted and report.already_stored %}
+      <p class="muted">Измерения с такими метками времени уже сохранены для этого датчика.</p>
+    {% endif %}
+    {% if report.bad_values %}<p class="muted">Нечисловых значений заменено пропусками — {{ report.bad_values }}.</p>{% endif %}
+    {% if report.reasons %}
+      <ul>{% for reason, count in report.reasons.items %}<li>{{ reason }} — {{ count }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if report.errors %}
+      <details>
+        <summary>Первые отклонённые строки</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Строка</th><th scope="col">Причина</th><th scope="col">Текст</th></tr></thead>
+            <tbody>
+              {% for error in report.errors %}
+                <tr><td>{{ error.line }}</td><td>{{ error.reason }}</td><td><code>{{ error.text }}</code></td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endif %}
+    <div class="actions">
+      {% if return_batch %}
+        <form method="post" action="{% url 'storage:batch_detail' return_batch.pk %}#analysis">
+          {% csrf_token %}
+          <button type="submit" name="action" value="analyze">Рассчитать по измерениям</button>
+        </form>
+        <a href="{% url 'storage:batch_detail' return_batch.pk %}">Вернуться к партии</a>
+      {% endif %}
+      <a href="{% url 'storage:chamber_detail' chamber.pk %}?sensor={{ sensor.pk }}{% if return_batch %}&amp;batch={{ return_batch.pk }}{% endif %}#charts">Посмотреть показания датчика</a>
+    </div>
+  </section>
+{% endif %}
+
+<div class="workflow-import-layout">
+  <section class="surface" aria-labelledby="import-heading">
+    <div class="section-heading">
+      <h2 id="import-heading">{% if report %}Загрузить ещё один файл{% else %}Выберите датчик и файл{% endif %}</h2>
+    </div>
+    {% if has_sensors %}
+      {% if return_batch %}<p class="muted">Загрузите показания основного датчика камеры «{{ chamber.name }}» за период хранения партии.</p>{% endif %}
+      <form method="post" enctype="multipart/form-data" class="form workflow-entry">
+        {% csrf_token %}
+        {% if return_batch %}<input type="hidden" name="batch" value="{{ return_batch.pk }}">{% endif %}
+        {{ form.as_p }}
+        <button type="submit">Загрузить</button>
+      </form>
+    {% elif return_batch %}
+      <p class="empty-state">Чтобы загрузить показания для партии, администратору нужно назначить основной датчик камеры.</p>
+    {% else %}
+      <p class="empty-state">Чтобы загрузить измерения, администратору нужно создать датчик для этой камеры.</p>
+    {% endif %}
+  </section>
+
+  <aside class="surface" aria-labelledby="file-heading">
+    <div class="section-heading"><h2 id="file-heading">Как подготовить файл</h2></div>
+    <p>Одна строка содержит время замера, температуру воздуха в °C и относительную влажность в процентах.</p>
+    <pre class="workflow-example" aria-label="Пример строк CSV"><code>time,t_air,rh
+2025-11-27T09:45:00+03:00,1.8,92.4</code></pre>
+    <p class="muted">Кодировка UTF-8. Разделитель — запятая, точка с запятой или табуляция.</p>
+    <p class="muted">Если у времени нет смещения, используется часовой пояс камеры {{ chamber.site.timezone }}.</p>
+  </aside>
+</div>
+{% endblock %}

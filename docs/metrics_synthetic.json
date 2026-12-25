@@ -1,0 +1,515 @@
+{
+  "dataset": {
+    "scenarios": 100,
+    "days": 30.0,
+    "seed": 2025,
+    "segments": 13412,
+    "container_share": 0.3,
+    "weather_features": false,
+    "per_class": {
+      "defrost": 5537,
+      "door": 2623,
+      "ventilation": 1000,
+      "cooling_failure": 299,
+      "power_outage": 266,
+      "other": 3687
+    }
+  },
+  "saved_model": {
+    "kind": "rf",
+    "version": "20261125-210233",
+    "path": "event_clf.joblib",
+    "real_data": null
+  },
+  "models": {
+    "rf": {
+      "model": "rf",
+      "model_title": "случайный лес",
+      "segments": 13412,
+      "series": 100,
+      "accuracy": 0.9246,
+      "macro_f1": 0.8823,
+      "per_class": {
+        "defrost": {
+          "precision": 0.9683,
+          "recall": 0.9442,
+          "f1": 0.9561,
+          "support": 5537
+        },
+        "door": {
+          "precision": 0.9139,
+          "recall": 0.931,
+          "f1": 0.9224,
+          "support": 2623
+        },
+        "ventilation": {
+          "precision": 0.8256,
+          "recall": 0.814,
+          "f1": 0.8197,
+          "support": 1000
+        },
+        "cooling_failure": {
+          "precision": 0.7863,
+          "recall": 0.9231,
+          "f1": 0.8492,
+          "support": 299
+        },
+        "power_outage": {
+          "precision": 0.7811,
+          "recall": 0.8722,
+          "f1": 0.8242,
+          "support": 266
+        },
+        "other": {
+          "precision": 0.9196,
+          "recall": 0.9246,
+          "f1": 0.9221,
+          "support": 3687
+        }
+      },
+      "confusion": {
+        "labels": [
+          "defrost",
+          "door",
+          "ventilation",
+          "cooling_failure",
+          "power_outage",
+          "other"
+        ],
+        "matrix": [
+          [
+            5228,
+            109,
+            37,
+            30,
+            7,
+            126
+          ],
+          [
+            72,
+            2442,
+            33,
+            13,
+            3,
+            60
+          ],
+          [
+            60,
+            24,
+            814,
+            12,
+            1,
+            89
+          ],
+          [
+            6,
+            3,
+            10,
+            276,
+            3,
+            1
+          ],
+          [
+            2,
+            0,
+            6,
+            4,
+            232,
+            22
+          ],
+          [
+            31,
+            94,
+            86,
+            16,
+            51,
+            3409
+          ]
+        ]
+      },
+      "events": {
+        "defrost": {
+          "events": 6851,
+          "found": 5505,
+          "missed_by_detector": 743,
+          "misclassified": 603,
+          "correct_segments": 5271,
+          "false_segments": 128,
+          "precision": 0.9763,
+          "recall": 0.8035,
+          "f1": 0.8815
+        },
+        "door": {
+          "events": 4889,
+          "found": 2539,
+          "missed_by_detector": 1732,
+          "misclassified": 618,
+          "correct_segments": 2508,
+          "false_segments": 164,
+          "precision": 0.9386,
+          "recall": 0.5193,
+          "f1": 0.6687
+        },
+        "ventilation": {
+          "events": 1456,
+          "found": 846,
+          "missed_by_detector": 357,
+          "misclassified": 253,
+          "correct_segments": 827,
+          "false_segments": 159,
+          "precision": 0.8387,
+          "recall": 0.581,
+          "f1": 0.6865
+        },
+        "cooling_failure": {
+          "events": 321,
+          "found": 277,
+          "missed_by_detector": 16,
+          "misclassified": 28,
+          "correct_segments": 277,
+          "false_segments": 74,
+          "precision": 0.7892,
+          "recall": 0.8629,
+          "f1": 0.8244
+        },
+        "power_outage": {
+          "events": 271,
+          "found": 232,
+          "missed_by_detector": 0,
+          "misclassified": 39,
+          "correct_segments": 232,
+          "false_segments": 65,
+          "precision": 0.7811,
+          "recall": 0.8561,
+          "f1": 0.8169
+        }
+      }
+    },
+    "hgb": {
+      "model": "hgb",
+      "model_title": "градиентный бустинг",
+      "segments": 13412,
+      "series": 100,
+      "accuracy": 0.9202,
+      "macro_f1": 0.8799,
+      "per_class": {
+        "defrost": {
+          "precision": 0.9676,
+          "recall": 0.9334,
+          "f1": 0.9502,
+          "support": 5537
+        },
+        "door": {
+          "precision": 0.9111,
+          "recall": 0.9375,
+          "f1": 0.9241,
+          "support": 2623
+        },
+        "ventilation": {
+          "precision": 0.788,
+          "recall": 0.844,
+          "f1": 0.8151,
+          "support": 1000
+        },
+        "cooling_failure": {
+          "precision": 0.8248,
+          "recall": 0.913,
+          "f1": 0.8667,
+          "support": 299
+        },
+        "power_outage": {
+          "precision": 0.7295,
+          "recall": 0.9023,
+          "f1": 0.8067,
+          "support": 266
+        },
+        "other": {
+          "precision": 0.9223,
+          "recall": 0.9108,
+          "f1": 0.9165,
+          "support": 3687
+        }
+      },
+      "confusion": {
+        "labels": [
+          "defrost",
+          "door",
+          "ventilation",
+          "cooling_failure",
+          "power_outage",
+          "other"
+        ],
+        "matrix": [
+          [
+            5168,
+            131,
+            72,
+            24,
+            8,
+            134
+          ],
+          [
+            58,
+            2459,
+            29,
+            8,
+            4,
+            65
+          ],
+          [
+            50,
+            19,
+            844,
+            9,
+            10,
+            68
+          ],
+          [
+            7,
+            1,
+            11,
+            273,
+            4,
+            3
+          ],
+          [
+            4,
+            0,
+            7,
+            2,
+            240,
+            13
+          ],
+          [
+            54,
+            89,
+            108,
+            15,
+            63,
+            3358
+          ]
+        ]
+      },
+      "events": {
+        "defrost": {
+          "events": 6851,
+          "found": 5374,
+          "missed_by_detector": 743,
+          "misclassified": 734,
+          "correct_segments": 5206,
+          "false_segments": 135,
+          "precision": 0.9747,
+          "recall": 0.7844,
+          "f1": 0.8693
+        },
+        "door": {
+          "events": 4889,
+          "found": 2580,
+          "missed_by_detector": 1732,
+          "misclassified": 577,
+          "correct_segments": 2533,
+          "false_segments": 166,
+          "precision": 0.9385,
+          "recall": 0.5277,
+          "f1": 0.6756
+        },
+        "ventilation": {
+          "events": 1456,
+          "found": 873,
+          "missed_by_detector": 357,
+          "misclassified": 226,
+          "correct_segments": 856,
+          "false_segments": 215,
+          "precision": 0.7993,
+          "recall": 0.5996,
+          "f1": 0.6852
+        },
+        "cooling_failure": {
+          "events": 321,
+          "found": 275,
+          "missed_by_detector": 16,
+          "misclassified": 30,
+          "correct_segments": 275,
+          "false_segments": 56,
+          "precision": 0.8308,
+          "recall": 0.8567,
+          "f1": 0.8436
+        },
+        "power_outage": {
+          "events": 271,
+          "found": 240,
+          "missed_by_detector": 0,
+          "misclassified": 31,
+          "correct_segments": 240,
+          "false_segments": 89,
+          "precision": 0.7295,
+          "recall": 0.8856,
+          "f1": 0.8
+        }
+      }
+    },
+    "logreg": {
+      "model": "logreg",
+      "model_title": "логистическая регрессия",
+      "segments": 13412,
+      "series": 100,
+      "accuracy": 0.872,
+      "macro_f1": 0.8181,
+      "per_class": {
+        "defrost": {
+          "precision": 0.9657,
+          "recall": 0.8841,
+          "f1": 0.9231,
+          "support": 5537
+        },
+        "door": {
+          "precision": 0.852,
+          "recall": 0.915,
+          "f1": 0.8824,
+          "support": 2623
+        },
+        "ventilation": {
+          "precision": 0.5972,
+          "recall": 0.811,
+          "f1": 0.6879,
+          "support": 1000
+        },
+        "cooling_failure": {
+          "precision": 0.7202,
+          "recall": 0.9298,
+          "f1": 0.8117,
+          "support": 299
+        },
+        "power_outage": {
+          "precision": 0.6146,
+          "recall": 0.9173,
+          "f1": 0.736,
+          "support": 266
+        },
+        "other": {
+          "precision": 0.9061,
+          "recall": 0.8318,
+          "f1": 0.8674,
+          "support": 3687
+        }
+      },
+      "confusion": {
+        "labels": [
+          "defrost",
+          "door",
+          "ventilation",
+          "cooling_failure",
+          "power_outage",
+          "other"
+        ],
+        "matrix": [
+          [
+            4895,
+            262,
+            166,
+            41,
+            14,
+            159
+          ],
+          [
+            85,
+            2400,
+            61,
+            14,
+            7,
+            56
+          ],
+          [
+            33,
+            27,
+            811,
+            26,
+            15,
+            88
+          ],
+          [
+            4,
+            0,
+            12,
+            278,
+            3,
+            2
+          ],
+          [
+            1,
+            0,
+            5,
+            3,
+            244,
+            13
+          ],
+          [
+            51,
+            128,
+            303,
+            24,
+            114,
+            3067
+          ]
+        ]
+      },
+      "events": {
+        "defrost": {
+          "events": 6851,
+          "found": 5009,
+          "missed_by_detector": 743,
+          "misclassified": 1099,
+          "correct_segments": 4910,
+          "false_segments": 159,
+          "precision": 0.9686,
+          "recall": 0.7311,
+          "f1": 0.8333
+        },
+        "door": {
+          "events": 4889,
+          "found": 2534,
+          "missed_by_detector": 1732,
+          "misclassified": 623,
+          "correct_segments": 2484,
+          "false_segments": 333,
+          "precision": 0.8818,
+          "recall": 0.5183,
+          "f1": 0.6529
+        },
+        "ventilation": {
+          "events": 1456,
+          "found": 847,
+          "missed_by_detector": 357,
+          "misclassified": 252,
+          "correct_segments": 832,
+          "false_segments": 526,
+          "precision": 0.6127,
+          "recall": 0.5817,
+          "f1": 0.5968
+        },
+        "cooling_failure": {
+          "events": 321,
+          "found": 279,
+          "missed_by_detector": 16,
+          "misclassified": 26,
+          "correct_segments": 281,
+          "false_segments": 105,
+          "precision": 0.728,
+          "recall": 0.8692,
+          "f1": 0.7924
+        },
+        "power_outage": {
+          "events": 271,
+          "found": 245,
+          "missed_by_detector": 0,
+          "misclassified": 26,
+          "correct_segments": 245,
+          "false_segments": 152,
+          "precision": 0.6171,
+          "recall": 0.9041,
+          "f1": 0.7335
+        }
+      }
+    }
+  }
+}

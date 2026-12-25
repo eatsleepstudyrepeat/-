@@ -1,0 +1,688 @@
+{
+  "model": "20261125-210233",
+  "files": {
+    "BaselineTestA": {
+      "note": "без неисправностей",
+      "MT": {
+        "median_c": 7.2,
+        "max_c": 14.6,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:21",
+            "end": "02:07",
+            "hours": 0.77,
+            "confidence": 0.658
+          },
+          {
+            "kind": "defrost",
+            "start": "05:19",
+            "end": "06:07",
+            "hours": 0.8,
+            "confidence": 0.622
+          },
+          {
+            "kind": "defrost",
+            "start": "09:23",
+            "end": "10:07",
+            "hours": 0.73,
+            "confidence": 0.683
+          },
+          {
+            "kind": "cooling_failure",
+            "start": "13:20",
+            "end": "18:10",
+            "hours": 4.83,
+            "confidence": 0.306
+          },
+          {
+            "kind": "defrost",
+            "start": "21:20",
+            "end": "22:07",
+            "hours": 0.78,
+            "confidence": 0.674
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -19.3,
+        "max_c": -3.6,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:23",
+            "end": "14:26",
+            "hours": 2.05,
+            "confidence": 0.498
+          }
+        ]
+      }
+    },
+    "BaselineTestB": {
+      "note": "без неисправностей",
+      "MT": {
+        "median_c": 8.0,
+        "max_c": 15.8,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:15",
+            "end": "02:06",
+            "hours": 0.85,
+            "confidence": 0.674
+          },
+          {
+            "kind": "defrost",
+            "start": "05:18",
+            "end": "06:05",
+            "hours": 0.78,
+            "confidence": 0.668
+          },
+          {
+            "kind": "defrost",
+            "start": "09:16",
+            "end": "10:07",
+            "hours": 0.85,
+            "confidence": 0.663
+          },
+          {
+            "kind": "defrost",
+            "start": "13:16",
+            "end": "14:10",
+            "hours": 0.9,
+            "confidence": 0.679
+          },
+          {
+            "kind": "defrost",
+            "start": "17:13",
+            "end": "18:06",
+            "hours": 0.88,
+            "confidence": 0.676
+          },
+          {
+            "kind": "defrost",
+            "start": "21:18",
+            "end": "22:07",
+            "hours": 0.82,
+            "confidence": 0.683
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -18.8,
+        "max_c": -3.5,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:17",
+            "end": "14:35",
+            "hours": 2.3,
+            "confidence": 0.483
+          }
+        ]
+      }
+    },
+    "BaselineTestC": {
+      "note": "без неисправностей",
+      "MT": {
+        "median_c": 11.2,
+        "max_c": 20.2,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "09:22",
+            "end": "10:06",
+            "hours": 0.73,
+            "confidence": 0.581
+          },
+          {
+            "kind": "defrost",
+            "start": "13:25",
+            "end": "14:15",
+            "hours": 0.83,
+            "confidence": 0.686
+          },
+          {
+            "kind": "defrost",
+            "start": "17:21",
+            "end": "18:20",
+            "hours": 0.98,
+            "confidence": 0.677
+          },
+          {
+            "kind": "defrost",
+            "start": "21:29",
+            "end": "22:02",
+            "hours": 0.55,
+            "confidence": 0.431
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -19.7,
+        "max_c": -4.7,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:20",
+            "end": "14:19",
+            "hours": 1.98,
+            "confidence": 0.503
+          }
+        ]
+      }
+    },
+    "BaselineTestD": {
+      "note": "без неисправностей",
+      "MT": {
+        "median_c": 7.0,
+        "max_c": 13.2,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:23",
+            "end": "02:06",
+            "hours": 0.72,
+            "confidence": 0.69
+          },
+          {
+            "kind": "defrost",
+            "start": "05:24",
+            "end": "06:07",
+            "hours": 0.72,
+            "confidence": 0.652
+          },
+          {
+            "kind": "defrost",
+            "start": "09:21",
+            "end": "10:08",
+            "hours": 0.78,
+            "confidence": 0.69
+          },
+          {
+            "kind": "defrost",
+            "start": "13:23",
+            "end": "14:08",
+            "hours": 0.75,
+            "confidence": 0.697
+          },
+          {
+            "kind": "defrost",
+            "start": "17:22",
+            "end": "18:08",
+            "hours": 0.77,
+            "confidence": 0.71
+          },
+          {
+            "kind": "defrost",
+            "start": "21:20",
+            "end": "22:07",
+            "hours": 0.78,
+            "confidence": 0.678
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -19.1,
+        "max_c": -3.9,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:28",
+            "end": "14:28",
+            "hours": 2.0,
+            "confidence": 0.516
+          }
+        ]
+      }
+    },
+    "BaselineTestE": {
+      "note": "без неисправностей",
+      "MT": {
+        "median_c": 34.5,
+        "max_c": 41.3,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:14",
+            "end": "02:06",
+            "hours": 0.87,
+            "confidence": 0.679
+          },
+          {
+            "kind": "defrost",
+            "start": "05:24",
+            "end": "06:19",
+            "hours": 0.92,
+            "confidence": 0.74
+          },
+          {
+            "kind": "defrost",
+            "start": "09:20",
+            "end": "10:18",
+            "hours": 0.97,
+            "confidence": 0.729
+          },
+          {
+            "kind": "defrost",
+            "start": "13:17",
+            "end": "14:12",
+            "hours": 0.92,
+            "confidence": 0.678
+          },
+          {
+            "kind": "cooling_failure",
+            "start": "17:19",
+            "end": "23:59",
+            "hours": 6.67,
+            "confidence": 0.447
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -19.5,
+        "max_c": -4.1,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:21",
+            "end": "14:10",
+            "hours": 1.82,
+            "confidence": 0.449
+          }
+        ]
+      }
+    },
+    "Fault1_DisplayCaseDoorOpen": {
+      "note": "открыта дверь витрины",
+      "MT": {
+        "median_c": 7.5,
+        "max_c": 14.6,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:20",
+            "end": "02:08",
+            "hours": 0.8,
+            "confidence": 0.674
+          },
+          {
+            "kind": "defrost",
+            "start": "05:18",
+            "end": "06:07",
+            "hours": 0.82,
+            "confidence": 0.644
+          },
+          {
+            "kind": "defrost",
+            "start": "09:19",
+            "end": "10:08",
+            "hours": 0.82,
+            "confidence": 0.665
+          },
+          {
+            "kind": "defrost",
+            "start": "12:47",
+            "end": "14:10",
+            "hours": 1.38,
+            "confidence": 0.536
+          },
+          {
+            "kind": "defrost",
+            "start": "17:18",
+            "end": "18:32",
+            "hours": 1.23,
+            "confidence": 0.65
+          },
+          {
+            "kind": "defrost",
+            "start": "18:54",
+            "end": "22:11",
+            "hours": 3.28,
+            "confidence": 0.284
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -19.4,
+        "max_c": 0.6,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:21",
+            "end": "15:14",
+            "hours": 2.88,
+            "confidence": 0.426
+          }
+        ]
+      }
+    },
+    "Fault2_IceAccumulation": {
+      "note": "обмерзание испарителя",
+      "MT": {
+        "median_c": 7.4,
+        "max_c": 14.6,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:16",
+            "end": "02:05",
+            "hours": 0.82,
+            "confidence": 0.702
+          },
+          {
+            "kind": "defrost",
+            "start": "05:16",
+            "end": "06:06",
+            "hours": 0.83,
+            "confidence": 0.665
+          },
+          {
+            "kind": "defrost",
+            "start": "09:18",
+            "end": "10:06",
+            "hours": 0.8,
+            "confidence": 0.699
+          },
+          {
+            "kind": "defrost",
+            "start": "13:16",
+            "end": "14:06",
+            "hours": 0.83,
+            "confidence": 0.684
+          },
+          {
+            "kind": "defrost",
+            "start": "17:17",
+            "end": "18:06",
+            "hours": 0.82,
+            "confidence": 0.703
+          },
+          {
+            "kind": "defrost",
+            "start": "21:17",
+            "end": "22:05",
+            "hours": 0.8,
+            "confidence": 0.697
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -20.0,
+        "max_c": -6.7,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:18",
+            "end": "17:54",
+            "hours": 5.6,
+            "confidence": 0.364
+          },
+          {
+            "kind": "ventilation",
+            "start": "18:15",
+            "end": "20:07",
+            "hours": 1.87,
+            "confidence": 0.34
+          },
+          {
+            "kind": "other",
+            "start": "21:25",
+            "end": "21:48",
+            "hours": 0.38,
+            "confidence": 0.436
+          },
+          {
+            "kind": "ventilation",
+            "start": "22:18",
+            "end": "23:07",
+            "hours": 0.82,
+            "confidence": 0.43
+          }
+        ]
+      }
+    },
+    "Fault3_EvapValveFailure": {
+      "note": "отказ клапана испарителя",
+      "MT": {
+        "median_c": 7.1,
+        "max_c": 14.2,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:17",
+            "end": "02:06",
+            "hours": 0.82,
+            "confidence": 0.676
+          },
+          {
+            "kind": "defrost",
+            "start": "05:18",
+            "end": "06:06",
+            "hours": 0.8,
+            "confidence": 0.66
+          },
+          {
+            "kind": "defrost",
+            "start": "09:16",
+            "end": "10:07",
+            "hours": 0.85,
+            "confidence": 0.663
+          },
+          {
+            "kind": "defrost",
+            "start": "13:19",
+            "end": "14:06",
+            "hours": 0.78,
+            "confidence": 0.681
+          },
+          {
+            "kind": "defrost",
+            "start": "17:16",
+            "end": "18:07",
+            "hours": 0.85,
+            "confidence": 0.682
+          },
+          {
+            "kind": "defrost",
+            "start": "21:18",
+            "end": "22:06",
+            "hours": 0.8,
+            "confidence": 0.681
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -18.2,
+        "max_c": 6.7,
+        "events": [
+          {
+            "kind": "cooling_failure",
+            "start": "12:17",
+            "end": "23:59",
+            "hours": 11.7,
+            "confidence": 0.342
+          }
+        ]
+      }
+    },
+    "Fault4_MTEvapFanFailure": {
+      "note": "отказ вентилятора испарителя (MT)",
+      "MT": {
+        "median_c": 7.6,
+        "max_c": 14.3,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:20",
+            "end": "02:08",
+            "hours": 0.8,
+            "confidence": 0.677
+          },
+          {
+            "kind": "defrost",
+            "start": "05:22",
+            "end": "06:09",
+            "hours": 0.78,
+            "confidence": 0.683
+          },
+          {
+            "kind": "defrost",
+            "start": "09:21",
+            "end": "10:08",
+            "hours": 0.78,
+            "confidence": 0.673
+          },
+          {
+            "kind": "defrost",
+            "start": "13:22",
+            "end": "14:07",
+            "hours": 0.75,
+            "confidence": 0.693
+          },
+          {
+            "kind": "defrost",
+            "start": "17:25",
+            "end": "18:25",
+            "hours": 1.0,
+            "confidence": 0.749
+          },
+          {
+            "kind": "defrost",
+            "start": "21:26",
+            "end": "22:06",
+            "hours": 0.67,
+            "confidence": 0.668
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -19.1,
+        "max_c": -4.0,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:21",
+            "end": "14:25",
+            "hours": 2.07,
+            "confidence": 0.503
+          }
+        ]
+      }
+    },
+    "Fault5_CondAPBlock": {
+      "note": "перекрыт поток воздуха через конденсатор",
+      "MT": {
+        "median_c": 6.5,
+        "max_c": 14.2,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:20",
+            "end": "02:06",
+            "hours": 0.77,
+            "confidence": 0.601
+          },
+          {
+            "kind": "defrost",
+            "start": "05:24",
+            "end": "06:06",
+            "hours": 0.7,
+            "confidence": 0.63
+          },
+          {
+            "kind": "defrost",
+            "start": "09:23",
+            "end": "10:07",
+            "hours": 0.73,
+            "confidence": 0.618
+          },
+          {
+            "kind": "cooling_failure",
+            "start": "12:31",
+            "end": "22:10",
+            "hours": 9.65,
+            "confidence": 0.367
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -19.6,
+        "max_c": -4.4,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:26",
+            "end": "14:16",
+            "hours": 1.83,
+            "confidence": 0.563
+          }
+        ]
+      }
+    },
+    "Fault6_MTEvapAPBlock": {
+      "note": "перекрыт поток воздуха через испаритель (MT)",
+      "MT": {
+        "median_c": 7.1,
+        "max_c": 14.4,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "01:21",
+            "end": "02:06",
+            "hours": 0.75,
+            "confidence": 0.653
+          },
+          {
+            "kind": "defrost",
+            "start": "05:22",
+            "end": "06:07",
+            "hours": 0.75,
+            "confidence": 0.661
+          },
+          {
+            "kind": "defrost",
+            "start": "09:20",
+            "end": "10:07",
+            "hours": 0.78,
+            "confidence": 0.619
+          },
+          {
+            "kind": "defrost",
+            "start": "13:11",
+            "end": "14:14",
+            "hours": 1.05,
+            "confidence": 0.596
+          },
+          {
+            "kind": "defrost",
+            "start": "17:17",
+            "end": "18:38",
+            "hours": 1.35,
+            "confidence": 0.596
+          },
+          {
+            "kind": "defrost",
+            "start": "21:24",
+            "end": "22:07",
+            "hours": 0.72,
+            "confidence": 0.652
+          }
+        ]
+      },
+      "LT": {
+        "median_c": -19.6,
+        "max_c": -4.1,
+        "events": [
+          {
+            "kind": "defrost",
+            "start": "12:22",
+            "end": "14:26",
+            "hours": 2.07,
+            "confidence": 0.492
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Лобо, камера 1",
+  "variety": "lobo",
+  "start": "2025-10-01T00:00:00+00:00",
+  "mass_kg": 40000.0,
+  "price_per_kg": 55.0,
+  "weighings": [
+    {
+      "date": "2025-10-31T00:00:00+00:00",
+      "sample_initial_kg": 20.0,
+      "sample_kg": 19.906
+    },
+    {
+      "date": "2025-11-30T00:00:00+00:00",
+      "sample_initial_kg": 20.0,
+      "sample_kg": 19.823
+    },
+    {
+      "date": "2025-12-30T00:00:00+00:00",
+      "sample_initial_kg": 20.0,
+      "sample_kg": 19.74
+    },
+    {
+      "date": "2026-01-29T00:00:00+00:00",
+      "sample_initial_kg": 20.0,
+      "sample_kg": 19.666
+    },
+    {
+      "date": "2026-02-28T00:00:00+00:00",
+      "sample_initial_kg": 20.0,
+      "sample_kg": 19.599
+    }
+  ],
+  "site": {
+    "name": "Демонстрационное плодохранилище",
+    "latitude": 43.49,
+    "longitude": 43.61,
+    "timezone": "Europe/Moscow"
+  }
+}

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ chamber.name }} · Плодохранилище{% endblock %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'chamber_detail.css' %}">{% endblock %}
+{% block content %}
+<div class="camera-detail">
+  <nav class="camera-breadcrumbs muted" aria-label="Расположение страницы">
+    <a href="{% url 'storage:chamber_list' %}">Камеры</a><span aria-hidden="true">/</span><span>{{ chamber.site.name }}</span>
+  </nav>
+  <header class="page-header camera-header">
+    <div>
+      {% if chamber.site.is_demo %}<span class="status-chip status-chip--neutral">Учебные данные</span>{% endif %}
+      <h1>{{ chamber.name }}</h1>
+      {% if batch %}<p class="page-subtitle">Партия «{{ batch.name }}» · {{ batch.loaded_at|date:"d.m.Y" }}{% if batch.closed_at %} — {{ batch.closed_at|date:"d.m.Y" }}{% endif %}</p>{% endif %}
+    </div>
+    <div class="page-actions">
+      {% if sensor %}<a class="button" href="{% url 'storage:measurement_import' chamber.pk %}?sensor={{ sensor.pk }}{% if batch and sensor.is_main %}&amp;batch={{ batch.pk }}{% endif %}">Загрузить измерения</a>{% endif %}
+      {% if batch %}<a class="button button-secondary" href="{% url 'storage:batch_detail' batch.pk %}">Открыть партию</a>{% endif %}
+    </div>
+  </header>
+
+  <nav class="section-nav camera-section-nav" aria-label="Разделы камеры">
+    <a href="#measurements">Последнее измерение</a>
+    {% if batch %}<a href="#events">События и рекомендации</a>{% endif %}
+    <a href="#charts">Графики</a>
+  </nav>
+
+  {% if batches|length > 1 %}
+    <form method="get" action="{% url 'storage:chamber_detail' chamber.pk %}" class="camera-batch-select">
+      <div>
+        <label for="camera-batch">Партия в камере</label>
+        <select name="batch" id="camera-batch">
+          {% for option in batches %}
+            <option value="{{ option.pk }}"{% if option.pk == batch.pk %} selected{% endif %}>{{ option.name }} · {{ option.loaded_at|date:"d.m.Y" }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="button-secondary" type="submit">Выбрать партию</button>
+    </form>
+  {% endif %}
+
+  <section class="surface camera-panel" id="measurements" aria-labelledby="last-measurement-heading">
+    <div class="section-heading camera-panel-heading">
+      <div>
+          <h2 id="last-measurement-heading">Последнее {% if batch %}измерение за период партии{% else %}сохранённое измерение{% endif %}</h2>
+        {% if latest %}
+          <p class="muted">{{ sensor.name }} · <time datetime="{{ latest.ts|date:'c' }}">{{ latest.ts|date:"d.m.Y H:i" }}</time> · {{ chamber.site.timezone }}</p>
+        {% endif %}
+      </div>
+      {% if latest %}<a href="{% url 'storage:measurement_export' chamber.pk %}?sensor={{ sensor.pk }}">Скачать ряд CSV</a>{% endif %}
+    </div>
+    {% if latest or has_analysis %}
+      <dl class="metrics-grid camera-metrics">
+        {% if latest %}
+          <div class="metric">
+            <dt class="metric-label">Воздух</dt>
+            <dd class="metric-value">{% if latest.t_air is not None %}{{ latest.t_air|floatformat:2 }} <span>°C</span>{% else %}—{% endif %}</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric-label">Влажность</dt>
+            <dd class="metric-value">{% if latest.rh is not None %}{{ latest.rh|floatformat:1 }} <span>%</span>{% else %}—{% endif %}</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric-label">Поверхность плодов</dt>
+            <dd class="metric-value">{% if latest.t_fruit is not None %}{{ latest.t_fruit|floatformat:2 }} <span>°C</span>{% else %}—{% endif %}</dd>
+            {% if latest.t_fruit is None %}<dd class="metric-meta">Датчик не передал значение</dd>{% endif %}
+          </div>
+        {% endif %}
+        {% if has_analysis %}
+          <div class="metric{% if event_browser.attention %} camera-metric-attention{% endif %}">
+            <dt class="metric-label">События к проверке</dt>
+            <dd class="metric-value">{{ event_browser.attention }}</dd>
+            <dd class="metric-meta"><a href="#events">По последнему расчёту</a></dd>
+          </div>
+        {% endif %}
+      </dl>
+    {% endif %}
+    {% if latest_flags %}<p class="camera-quality-note">Качество измерения — {{ latest_flags|join:", " }}.</p>{% endif %}
+    {% if not latest %}
+      <p class="empty-state">{% if sensor %}Загрузите показания датчика «{{ sensor.name }}».{% else %}Администратор может добавить датчик и назначить его основным.{% endif %}</p>
+    {% endif %}
+  </section>
+
+  {% if batch %}
+    <section class="surface camera-panel" id="events" aria-labelledby="events-title">
+      <div class="section-heading camera-panel-heading">
+        <div>
+          <h2 id="events-title">События и рекомендации</h2>
+          {% if has_analysis %}<p class="muted">Расчёт сохранён <time datetime="{{ analysis_snapshot.calculated_at|date:'c' }}">{{ analysis_snapshot.calculated_at|date:"d.m.Y H:i" }}</time></p>{% endif %}
+        </div>
+        {% if has_analysis %}
+          <div class="camera-event-counts">
+            <span class="status-chip {% if event_browser.attention %}status-chip--warning{% else %}status-chip--neutral{% endif %}">К проверке · {{ event_browser.attention }}</span>
+            {% if event_browser.review %}<span class="status-chip status-chip--neutral">Без тревоги · {{ event_browser.review }}</span>{% endif %}
+            <span class="status-chip status-chip--neutral">Штатные · {{ event_browser.routine }}</span>
+          </div>
+        {% endif %}
+      </div>
+      {% if timeline %}
+        <form method="get" action="{% url 'storage:chamber_detail' chamber.pk %}#events" class="camera-controls">
+          <input type="hidden" name="batch" value="{{ batch.pk }}">
+          <input type="hidden" name="days" value="{{ days }}">
+          {% if sensor %}<input type="hidden" name="sensor" value="{{ sensor.pk }}">{% endif %}
+          <div>
+            <label for="camera-event-level">Важность</label>
+            <select id="camera-event-level" name="event_level">
+              {% for value, label in event_browser.level_options %}<option value="{{ value }}"{% if event_browser.level == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="camera-event-type">Тип события</label>
+            <select id="camera-event-type" name="event_type">
+              <option value="">Все типы</option>
+              {% for value, label in event_browser.type_options %}<option value="{{ value }}"{% if event_browser.kind == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="button-secondary">Показать события</button>
+          <a href="?{{ event_browser.reset_query }}#events">Сбросить</a>
+        </form>
+        {% if event_browser.items %}
+          <p class="camera-results-count muted">События {{ event_browser.page.start_index }}–{{ event_browser.page.end_index }} из {{ event_browser.page.paginator.count }}</p>
+          {% include "storage/incident_table.html" with items=event_browser.items only %}
+          {% if event_browser.page.has_other_pages %}
+            <nav class="camera-pagination" aria-label="Страницы событий">
+              {% if event_browser.previous_query %}<a class="button button-secondary" href="?{{ event_browser.previous_query }}#events">Назад</a>{% endif %}
+              <span>Страница {{ event_browser.page.number }} из {{ event_browser.page.paginator.num_pages }}</span>
+              {% if event_browser.next_query %}<a class="button button-secondary" href="?{{ event_browser.next_query }}#events">Далее</a>{% endif %}
+            </nav>
+          {% endif %}
+        {% else %}
+          <p class="empty-state">По этим фильтрам событий нет. Выберите другой уровень или тип события.</p>
+        {% endif %}
+      {% elif has_analysis %}
+        <p class="empty-state">{{ analysis_snapshot.payload.classifier_warning|default:"В сохранённом расчёте нет событий." }}</p>
+      {% else %}
+        <div class="empty-state">
+          <p>Для этой партии ещё нет расчёта. Загрузите показания за период хранения и выполните анализ.</p>
+          <form method="post" action="{% url 'storage:batch_detail' batch.pk %}#analysis">
+            {% csrf_token %}<button type="submit" name="action" value="analyze">Рассчитать по измерениям</button>
+          </form>
+        </div>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  <section class="surface camera-panel" id="charts" aria-labelledby="camera-chart-heading">
+    <div class="section-heading camera-panel-heading">
+      <h2 id="camera-chart-heading">{% if episode %}График эпизода{% else %}Показания за период{% endif %}</h2>
+      {% if episode %}<a href="?{{ event_browser.chart_query }}#charts">Вернуться к графику партии</a>{% endif %}
+    </div>
+    {% if not episode and sensors %}
+      <form method="get" action="{% url 'storage:chamber_detail' chamber.pk %}#charts" class="camera-controls">
+        {% if batch %}<input type="hidden" name="batch" value="{{ batch.pk }}">{% endif %}
+        <input type="hidden" name="event_level" value="{{ event_browser.level }}">
+        <input type="hidden" name="event_type" value="{{ event_browser.kind }}">
+        <div>
+          <label for="camera-sensor">Датчик</label>
+          <select name="sensor" id="camera-sensor">
+            {% for option in sensors %}
+              <option value="{{ option.pk }}"{% if option.pk == sensor.pk %} selected{% endif %}>{{ option.name }}{% if option.is_main %} (основной){% endif %}{% if option.position %} · {{ option.position }}{% endif %}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="camera-days">Период</label>
+          <select name="days" id="camera-days">
+            {% for value, label in periods.items %}<option value="{{ value }}"{% if value == days %} selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="button-secondary">Показать график</button>
+      </form>
+    {% endif %}
+    {% if episode %}
+      <div class="camera-episode" role="note">
+        <strong>{{ episode.observation|default:episode.title }}</strong>
+        <p><time datetime="{{ episode.start|date:'c' }}">{{ episode.start|date:"d.m.Y H:i" }}</time>{% if episode.end %} — <time datetime="{{ episode.end|date:'c' }}">{{ episode.end|date:"d.m.Y H:i" }}</time>{% endif %}. Цветом выделен интервал события по расчёту.</p>
+        {% if episode.observation_detail %}<p>{{ episode.observation_detail }}</p>{% endif %}
+        {% if episode.observation %}<p>Оценка причины — {{ episode.title|lower }}.</p>{% endif %}
+        {% if episode.kind == "unclassified" %}<p>{{ episode.text }}</p>{% endif %}
+        {% if episode.confidence is not None %}<p>Оценка модели {{ episode.confidence|floatformat:1 }} %.</p>{% endif %}
+        {% if episode.reference %}<p><strong>{{ episode.reference }}</strong></p>{% endif %}
+        {% if episode.kind == "condensation" %}<p>{{ episode.text }} Это расчёт риска, наличие влаги проверяют при осмотре.</p>{% endif %}
+        {% if episode.action %}<p>{{ episode.action }}</p>{% endif %}
+      </div>
+    {% endif %}
+    {% if count %}
+      <p class="muted camera-chart-period">{{ start|date:"d.m.Y H:i" }} — {{ end|date:"d.m.Y H:i" }} · {{ count }} измерений. Разрывы обозначают пропуски или недостоверные значения.</p>
+      {% if temperature_chart %}{% include "storage/chart.html" with title="Температура, °C" chart=temperature_chart %}{% endif %}
+      {% if humidity_chart %}{% include "storage/chart.html" with title="Относительная влажность, %" chart=humidity_chart %}{% endif %}
+      {% if not temperature_chart and not humidity_chart %}<p class="empty-state">В выбранном периоде нет достоверных показаний для графика.</p>{% endif %}
+    {% elif sensor %}
+      <p class="empty-state">Для датчика «{{ sensor.name }}» нет показаний за этот период.</p>
+    {% else %}
+      <p class="empty-state">График появится после подключения датчика и загрузки измерений.</p>
+    {% endif %}
+  </section>
+  <p class="camera-register"><a href="{% url 'storage:batch_create' chamber.pk %}">Зарегистрировать партию в этой камере</a></p>
+</div>
+{% endblock %}
